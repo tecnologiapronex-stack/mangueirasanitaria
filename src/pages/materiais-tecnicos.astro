@@ -20,17 +20,17 @@ const resumo = [
 ];
 const faq = [
   { p: "As três linhas têm a mesma construção?", r: "Sim. A ficha técnica é a mesma para FlexMilk, FlexFood e FlexPharma. Cada linha é apresentada para um ambiente de processo." },
-  { p: "O tubo interno é EPDM ou butil?", r: "A ficha cita os dois materiais. O elastômero de cada fornecimento é informado pela Pronex na proposta." },
+  { p: "O tubo interno é EPDM ou butil?", r: "A ficha cita os dois materiais. O elastômero de cada fornecimento é informado na proposta." },
   { p: "A mangueira pode ser esterilizada?", r: "A ficha indica esterilização a até 130 °C por no máximo 30 minutos. Para a sua rotina de limpeza, consulte a equipe técnica." },
-  { p: "A mangueira é aprovada pela FDA?", r: "A ficha declara conformidade com F.D.A., BfR XXI categoria 2, Regulamento CE 1935/2004 e 2023/2006 e DM 21/03/1973, e ausência de ftalatos e BPA. Essa conformidade é declarada pelo Grupo Pronex. Para a documentação de um pedido, fale com a equipe." },
+  { p: "A mangueira é aprovada pela FDA?", r: "A ficha declara conformidade com F.D.A., BfR XXI categoria 2, Regulamento CE 1935/2004 e 2023/2006 e DM 21/03/1973, e ausência de ftalatos e BPA. Essa conformidade é declarada pelo fornecedor. Para a documentação de um pedido, fale com a equipe." },
   { p: "Qual o raio mínimo de curvatura?", r: 'Depende da bitola: de 40 mm na 3/4" a 150 mm na 3". Veja a tabela em <a href="/flexmilk#tabela">qualquer página de linha</a>.' },
   { p: "Qual o prazo de entrega?", r: "O prazo é informado na proposta, conforme a bitola, o comprimento e as conexões." },
   { p: "Como peço um orçamento?", r: 'Pelo <a href="/orcamento">montador de pedido</a>, que envia a especificação pelo WhatsApp ou e-mail, ou direto pelo telefone (11) 4114-9633.' },
 ];
 ---
 <Base
-  title="Fichas técnicas e materiais das mangueiras sanitárias | Pronex"
-  description="Ficha técnica das mangueiras sanitárias FlexMilk, FlexFood e FlexPharma e do kit de conexão ConeX by Pronex. Resumo de pressão, temperatura, bitolas e perguntas frequentes."
+  title="Fichas técnicas e materiais das mangueiras sanitárias | Mangueiras Sanitárias"
+  description="Ficha técnica das mangueiras sanitárias FlexMilk, FlexFood e FlexPharma e do kit de conexão ConeX. Resumo de pressão, temperatura, bitolas e perguntas frequentes."
   migalhas={crumbs}
   jsonld={[faqLd(faq)]}
 >
@@ -53,7 +53,7 @@ const faq = [
       </div>
       <div class="pilha">
         <h2>Resumo técnico</h2>
-        <p class="muted pequeno">Comum às três linhas. Fonte: DataSheet Pronex, jan/2025.</p>
+        <p class="muted pequeno">Comum às três linhas. Fonte: DataSheet oficial, jan/2025.</p>
         <div class="tabela-wrap">
           <table class="tabela" style="min-width:0">
             <tbody>{resumo.map(([k, v]) => <tr><th scope="row" style="white-space:normal">{k}</th><td>{v}</td></tr>)}</tbody>

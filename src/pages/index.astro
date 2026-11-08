@@ -25,15 +25,15 @@ const especificar = [
 
 const faq = [
   { p: "As três linhas têm características técnicas diferentes?", r: "Não. FlexMilk, FlexFood e FlexPharma têm a mesma construção e a mesma ficha técnica. Cada linha é dedicada a um ambiente de aplicação, o que orienta a especificação e o atendimento." },
-  { p: "A Pronex fornece a mangueira já montada?", r: "Sim. A Pronex fornece mangotes sob medida, com as conexões escolhidas para cada extremidade." },
+  { p: "Vocês fornecem a mangueira já montada?", r: "Sim. Fornecemos mangotes sob medida, com as conexões escolhidas para cada extremidade." },
   { p: "Posso pedir conexões diferentes em cada ponta?", r: "Sim. No orçamento você informa a conexão da extremidade A e a da extremidade B separadamente." },
   { p: "Como identifico a conexão que já tenho?", r: 'Envie uma foto da peça com uma régua ao lado e, se houver, a marcação gravada nela. Veja também o guia <a href="/conexoes#identificar">Como identificar sua conexão</a>.' },
   { p: "A mangueira trabalha em sucção?", r: "Sim. A ficha técnica indica uso em sucção e descarga, com vácuo de 0,9 bar em todas as bitolas." },
 ];
 ---
 <Base
-  title="Mangueiras sanitárias FlexMilk, FlexFood e FlexPharma | Pronex"
-  description="Mangueiras sanitárias atóxicas FlexMilk, FlexFood e FlexPharma e conexões Tri-Clamp, SMS, DIN, RJT, BSP, NPT e Camlock. Especifique com a equipe técnica da Pronex."
+  title="Mangueiras sanitárias FlexMilk, FlexFood e FlexPharma | Mangueiras Sanitárias"
+  description="Mangueiras sanitárias atóxicas FlexMilk, FlexFood e FlexPharma e conexões Tri-Clamp, SMS, DIN, RJT, BSP, NPT e Camlock. Especifique com a nossa equipe técnica."
   jsonld={[faqLd(faq)]}
 >
   <section class="hero">
@@ -41,16 +41,16 @@ const faq = [
       <div class="hero-txt">
         <span class="sobre">FlexMilk · FlexFood · FlexPharma</span>
         <h1>Mangueiras sanitárias e conexões para o seu processo industrial.</h1>
-        <p class="lead">Conheça as linhas FlexMilk, FlexFood e FlexPharma e consulte a Pronex para especificar mangueiras e conexões conforme sua aplicação.</p>
+        <p class="lead">Conheça as linhas FlexMilk, FlexFood e FlexPharma e consulte a nossa equipe para especificar mangueiras e conexões conforme sua aplicação.</p>
         <div class="botoes">
           <a class="btn btn-pri btn-lg" href="/orcamento">Solicitar orçamento <Icone nome="seta" /></a>
           <a class="btn btn-sec btn-lg" href="#linhas">Conhecer as linhas</a>
         </div>
-        <div class="selos"><span>Grupo Pronex desde 2012</span><span>Mangotes sob medida</span><span>Atendimento para todo o Brasil</span></div>
+        <div class="selos"><span>Atendimento técnico consultivo</span><span>Mangotes sob medida</span><span>Atendimento para todo o Brasil</span></div>
       </div>
       <figure class="hero-fig">
         <div class="hero-img">
-          <img src="/img/mangueira-u.webp" alt="Mangueira sanitária de capa azul com terminais em aço inox nas duas extremidades" width="572" height="353" fetchpriority="high" />
+          <img src="/img/montagem-close.webp" alt="Mangueira sanitária de capa azul com terminal em aço inox" width="238" height="232" fetchpriority="high" />
         </div>
       </figure>
     </div>
@@ -83,7 +83,7 @@ const faq = [
       <div class="grade-3">
         {LINHAS.map((l) => (
           <a class="cartao linha-card" href={`/${l.slug}`} data-evento="view_line" data-linha={l.slug} data-origem="home">
-            <img src={l.logo} alt={l.nome} height="56" loading="lazy" />
+            <h3 class="linha-nome">{l.nome}</h3>
             <span class="etiqueta">{l.segmento}</span>
             <p>{l.resumo}</p>
             <span class="seta">Ver a linha {l.nome} →</span>
@@ -97,11 +97,10 @@ const faq = [
   <section class="secao" aria-labelledby="t-conex">
     <div class="wrap duas">
       <div class="pilha">
-        <img src="/img/logo-conex.webp" alt="Conexões ConeX by Pronex" width="200" height="77" loading="lazy" style="height:48px;width:auto" />
         <h2 id="t-conex">Conexões ConeX</h2>
         <p class="lead">Kits para montar a mangueira no padrão do seu equipamento, com espigão em aço inox 316 na parte em contato com o produto e capa em inox 304.</p>
         <div class="aviso"><strong>Medida nominal igual não garante compatibilidade.</strong> Na dúvida, envie uma foto da conexão que você já usa.</div>
-        <div class="foto"><img src="/img/montagens.webp" alt="Mangueiras montadas com terminais sanitários em aço inox" width="258" height="220" loading="lazy" /></div>
+        <div class="foto"><img src="/img/terminais.webp" alt="Terminais sanitários em aço inox" width="332" height="317" loading="lazy" /></div>
       </div>
       <div class="grade" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
         {FAMILIAS.map((f) => (
@@ -119,7 +118,7 @@ const faq = [
     <div class="wrap pilha-lg">
       <div class="cab-secao">
         <h2 id="t-espec">O que informar para especificar</h2>
-        <p>Quanto mais completo o pedido, mais rápida a análise. Se não souber algum dado, a equipe Pronex ajuda a levantar.</p>
+        <p>Quanto mais completo o pedido, mais rápida a análise. Se não souber algum dado, a nossa equipe ajuda a levantar.</p>
       </div>
       <ol class="lista-num">
         {especificar.map(([t, d]) => <li><strong>{t}</strong>: {d}</li>)}
@@ -128,12 +127,12 @@ const faq = [
     </div>
   </section>
 
-  <section class="secao" aria-labelledby="t-pronex">
+  <section class="secao" aria-labelledby="t-atendimento">
     <div class="wrap"><div class="pilha" style="max-width:860px">
-      <span class="sobre">Atendimento Grupo Pronex</span>
-      <h2 id="t-pronex">Especificação com quem conhece o processo</h2>
-      <p class="lead">Desde 2012, a Pronex reúne soluções para fluidos e processos industriais em São Paulo, atendendo indústrias alimentícias, farmacêuticas, cosméticas e químicas em todo o Brasil. Itens "conforme o modelo" ou "sob consulta" são definidos no dimensionamento feito pela engenharia Pronex, de acordo com a aplicação.</p>
-      <p><a href="/sobre">Conheça a Pronex</a></p>
+      <span class="sobre">Atendimento técnico</span>
+      <h2 id="t-atendimento">Especificação com quem conhece o processo</h2>
+      <p class="lead">Atendemos indústrias alimentícias, farmacêuticas, cosméticas e químicas em todo o Brasil. Itens "conforme o modelo" ou "sob consulta" são definidos no dimensionamento feito pela nossa engenharia, de acordo com a aplicação.</p>
+      <p><a href="/sobre">Quem somos</a></p>
     </div></div>
   </section>
 
@@ -142,5 +141,5 @@ const faq = [
 </Base>
 
 <style>
-  .linha-card img { height: 56px; width: auto; object-fit: contain; object-position: left; }
+  .linha-card .linha-nome { font-size: 26px; color: var(--azul-escuro); letter-spacing: -0.02em; }
 </style>

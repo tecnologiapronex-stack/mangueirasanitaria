@@ -6,9 +6,8 @@ const ativo = (href: string) => atual === href || (href !== "/" && atual.startsW
 ---
 <header class="cab">
   <div class="wrap cab-in">
-    <a href="/" class="marca" aria-label="Mangueiras Sanitárias Pronex, página inicial">
-      <img src="/img/logo-pronex.webp" alt="Pronex" width="460" height="109" />
-      <span class="marca-div" aria-hidden="true"></span>
+    <a href="/" class="marca" aria-label="Mangueiras Sanitárias, página inicial">
+      <img src="/favicon.svg" alt="" width="36" height="36" />
       <span class="marca-txt">Mangueiras<br />Sanitárias</span>
     </a>
     <nav class="nav" aria-label="Principal" id="menu-principal">
@@ -44,9 +43,8 @@ const ativo = (href: string) => atual === href || (href !== "/" && atual.startsW
   .cab { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--linha); }
   .cab-in { display: flex; align-items: center; gap: 24px; min-height: 76px; }
   .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--tinta); flex: none; }
-  .marca img { height: 32px; width: auto; }
-  .marca-div { width: 1px; height: 32px; background: var(--linha); }
-  .marca-txt { font-weight: 600; font-size: 14.5px; line-height: 1.15; }
+  .marca img { height: 36px; width: 36px; }
+  .marca-txt { font-weight: 600; font-size: 16px; line-height: 1.1; letter-spacing: -0.01em; }
   .nav { flex: 1; }
   .nav > ul { list-style: none; padding: 0; display: flex; gap: 4px 22px; justify-content: center; }
   .nav a { color: var(--tinta); text-decoration: none; font-weight: 500; font-size: 15px; display: block; padding: 10px 0; }

@@ -8,8 +8,8 @@
 
 export const SITE = {
   url: "https://mangueirasanitaria.com.br",
-  nome: "Mangueiras Sanitárias Pronex",
-  marca: "Grupo Pronex",
+  nome: "Mangueiras Sanitárias",
+  marca: "Mangueiras Sanitárias",
   tagline: "Força que movimenta a indústria",
 };
 
@@ -38,7 +38,7 @@ export function whatsappUrl(texto: string) {
   return `https://wa.me/${CONTATO.whatsappDigitos}?text=${encodeURIComponent(texto)}`;
 }
 
-export const WHATSAPP_SAUDACAO = "Olá! Vim do site Mangueiras Sanitárias Pronex e gostaria de ajuda.";
+export const WHATSAPP_SAUDACAO = "Olá! Vim do site Mangueiras Sanitárias e gostaria de ajuda.";
 
 /**
  * Downloads das fichas. Ficam desligados até a Pronex reeditar os PDFs com os
@@ -57,7 +57,7 @@ export const DOCUMENTOS = [
   },
   {
     id: "kit",
-    titulo: "Ficha técnica: Kit de conexão ConeX by Pronex",
+    titulo: "Ficha técnica: Kit de conexão ConeX",
     descricao: "Materiais do espigão e da capa e padrões de terminal.",
     versao: "mar/2025",
     arquivo: "/docs/ficha-kit-conexao-2025-03.pdf",
@@ -103,10 +103,10 @@ export const FLUIDOS_FICHA = [
 ];
 
 export const CONFORMIDADE =
-  "Conformidade com FDA, BfR XXI cat. 2 e Regulamento CE 1935/2004, livre de ftalatos e BPA, declarada pelo Grupo Pronex.";
+  "Conformidade com FDA, BfR XXI cat. 2 e Regulamento CE 1935/2004, livre de ftalatos e BPA, declarada pelo fornecedor.";
 
 export const AVISO_INDICACAO =
-  "As informações desta página orientam a especificação. A adequação ao seu processo é confirmada pela equipe técnica da Pronex, considerando fluido, temperatura, pressão, limpeza e montagem.";
+  "As informações desta página orientam a especificação. A adequação ao seu processo é confirmada pela nossa equipe técnica, considerando fluido, temperatura, pressão, limpeza e montagem.";
 
 /* ---------- Linhas ---------- */
 
@@ -114,7 +114,6 @@ export type Linha = {
   slug: "flexmilk" | "flexfood" | "flexpharma";
   nome: string;
   segmento: string;
-  logo: string;
   resumo: string;
 };
 
@@ -123,21 +122,18 @@ export const LINHAS: Linha[] = [
     slug: "flexmilk",
     nome: "FlexMilk",
     segmento: "Laticínios",
-    logo: "/img/logo-flexmilk.webp",
     resumo: "Para a condução de leite e derivados em laticínios e cooperativas. Tubo interno liso, que facilita a limpeza entre lotes.",
   },
   {
     slug: "flexfood",
     nome: "FlexFood",
     segmento: "Alimentos e bebidas",
-    logo: "/img/logo-flexfood.webp",
     resumo: "Para o transporte de alimentos e bebidas em fábricas, cervejarias e envasadoras, com tubo atóxico que não transfere sabor ou odor ao produto.",
   },
   {
     slug: "flexpharma",
     nome: "FlexPharma",
     segmento: "Farmacêutico e cosmético",
-    logo: "/img/logo-flexpharma.webp",
     resumo: "Para transferência de produtos em ambientes farmacêuticos e cosméticos, onde pureza e higiene orientam a especificação.",
   },
 ];
@@ -167,9 +163,9 @@ export const FAMILIAS: Familia[] = [
     nome: "Tri-Clamp",
     referencia: "TC ISO 2852",
     card: "União por abraçadeira, de montagem e desmontagem rápidas.",
-    metaDescription: "Mangueira sanitária com terminal Tri-Clamp (referência TC ISO 2852), espigão em inox 316 e capa em inox 304. FlexMilk, FlexFood e FlexPharma montadas sob medida pela Pronex.",
+    metaDescription: "Mangueira sanitária com terminal Tri-Clamp (referência TC ISO 2852), espigão em inox 316 e capa em inox 304. FlexMilk, FlexFood e FlexPharma montadas sob medida.",
     h1: "Mangueira sanitária com terminal Tri-Clamp",
-    abertura: "O Tri-Clamp une dois terminais com uma abraçadeira e uma vedação entre as faces. A montagem e a desmontagem são rápidas, o que facilita a rotina de limpeza da linha. O kit ConeX by Pronex segue a referência TC ISO 2852.",
+    abertura: "O Tri-Clamp une dois terminais com uma abraçadeira e uma vedação entre as faces. A montagem e a desmontagem são rápidas, o que facilita a rotina de limpeza da linha. O kit ConeX segue a referência TC ISO 2852.",
     quando: "Quando o equipamento já tem faces Tri-Clamp ou quando a linha é desmontada com frequência.",
     informe: "A bitola da face do equipamento e se você também precisa de abraçadeira e vedação.",
   },
@@ -178,9 +174,9 @@ export const FAMILIAS: Familia[] = [
     nome: "SMS",
     referencia: "SMS 1145",
     card: "União roscada sanitária de padrão sueco, comum em laticínios.",
-    metaDescription: "Mangueira sanitária com terminal SMS (referência SMS 1145), espigão em inox 316 e capa em inox 304. Montagem sob medida pela Pronex.",
+    metaDescription: "Mangueira sanitária com terminal SMS (referência SMS 1145), espigão em inox 316 e capa em inox 304. Montagem sob medida.",
     h1: "Mangueira sanitária com terminal SMS",
-    abertura: "O SMS é uma união sanitária roscada, de origem sueca, muito presente em laticínios. O kit ConeX by Pronex segue a referência SMS 1145.",
+    abertura: "O SMS é uma união sanitária roscada, de origem sueca, muito presente em laticínios. O kit ConeX segue a referência SMS 1145.",
     quando: "Quando a planta usa uniões SMS nos tanques, bombas e tubulações.",
     informe: "A bitola e se a ponta da mangueira deve ser macho ou porca.",
   },
@@ -189,9 +185,9 @@ export const FAMILIAS: Familia[] = [
     nome: "DIN",
     referencia: "DIN 11851 e DIN 11864",
     card: "Uniões sanitárias de padrão alemão.",
-    metaDescription: "Mangueira sanitária com terminal DIN (referências DIN 11851 e DIN 11864), espigão em inox 316 e capa em inox 304. Montagem sob medida pela Pronex.",
+    metaDescription: "Mangueira sanitária com terminal DIN (referências DIN 11851 e DIN 11864), espigão em inox 316 e capa em inox 304. Montagem sob medida.",
     h1: "Mangueira sanitária com terminal DIN",
-    abertura: "As uniões DIN são de padrão alemão. A ficha ConeX by Pronex cita duas referências: DIN 11851 e DIN 11864. São normas diferentes, e o pedido precisa dizer qual delas o equipamento usa.",
+    abertura: "As uniões DIN são de padrão alemão. A ficha ConeX cita duas referências: DIN 11851 e DIN 11864. São normas diferentes, e o pedido precisa dizer qual delas o equipamento usa.",
     quando: "Quando o equipamento tem uniões DIN, comuns em máquinas de origem europeia.",
     informe: "A norma (11851 ou 11864), a bitola e se a ponta deve ser macho ou porca.",
   },
@@ -200,9 +196,9 @@ export const FAMILIAS: Familia[] = [
     nome: "RJT",
     referencia: "BS 1864",
     card: "União roscada sanitária de padrão britânico.",
-    metaDescription: "Mangueira sanitária com terminal RJT (referência BS 1864), espigão em inox 316 e capa em inox 304. Montagem sob medida pela Pronex.",
+    metaDescription: "Mangueira sanitária com terminal RJT (referência BS 1864), espigão em inox 316 e capa em inox 304. Montagem sob medida.",
     h1: "Mangueira sanitária com terminal RJT",
-    abertura: "O RJT é uma união sanitária roscada de padrão britânico. O kit ConeX by Pronex segue a referência BS 1864.",
+    abertura: "O RJT é uma união sanitária roscada de padrão britânico. O kit ConeX segue a referência BS 1864.",
     quando: "Quando a linha ou o equipamento usa uniões RJT.",
     informe: "A bitola e se a ponta deve ser macho ou porca.",
   },
@@ -211,9 +207,9 @@ export const FAMILIAS: Familia[] = [
     nome: "BSP",
     referencia: "Rosca BSP, macho ou fêmea conforme a bitola",
     card: "Ponta roscada para equipamentos com rosca BSP.",
-    metaDescription: "Mangueira sanitária com ponta roscada BSP, macho ou fêmea conforme a bitola. FlexMilk, FlexFood e FlexPharma montadas sob medida pela Pronex.",
+    metaDescription: "Mangueira sanitária com ponta roscada BSP, macho ou fêmea conforme a bitola. FlexMilk, FlexFood e FlexPharma montadas sob medida.",
     h1: "Mangueira sanitária com ponta roscada BSP",
-    abertura: "A ponta roscada BSP liga a mangueira direto a equipamentos, válvulas e adaptadores com essa rosca. A Pronex fornece a ponta em macho ou fêmea, conforme a bitola.",
+    abertura: "A ponta roscada BSP liga a mangueira direto a equipamentos, válvulas e adaptadores com essa rosca. Fornecemos a ponta em macho ou fêmea, conforme a bitola.",
     quando: "Quando o ponto de ligação tem rosca BSP.",
     informe: "A bitola, macho ou fêmea e, se souber, se a rosca é paralela ou cônica.",
     aviso: "BSP e NPT têm medidas parecidas, mas não são intercambiáveis. Se tiver dúvida, envie uma foto da rosca.",
@@ -223,9 +219,9 @@ export const FAMILIAS: Familia[] = [
     nome: "NPT",
     referencia: "Rosca NPT, macho ou fêmea conforme a bitola",
     card: "Ponta roscada para equipamentos com rosca NPT.",
-    metaDescription: "Mangueira sanitária com ponta roscada NPT, macho ou fêmea conforme a bitola. Montagem sob medida pela Pronex.",
+    metaDescription: "Mangueira sanitária com ponta roscada NPT, macho ou fêmea conforme a bitola. Montagem sob medida.",
     h1: "Mangueira sanitária com ponta roscada NPT",
-    abertura: "A ponta roscada NPT segue o padrão americano de rosca e liga a mangueira a equipamentos e adaptadores com essa rosca. A Pronex fornece a ponta em macho ou fêmea, conforme a bitola.",
+    abertura: "A ponta roscada NPT segue o padrão americano de rosca e liga a mangueira a equipamentos e adaptadores com essa rosca. Fornecemos a ponta em macho ou fêmea, conforme a bitola.",
     quando: "Quando o ponto de ligação tem rosca NPT, comum em equipamentos de origem americana.",
     informe: "A bitola e se a ponta deve ser macho ou fêmea.",
     aviso: "BSP e NPT têm medidas parecidas, mas não são intercambiáveis. Se tiver dúvida, envie uma foto da rosca.",
@@ -235,12 +231,12 @@ export const FAMILIAS: Familia[] = [
     nome: "Camlock",
     referencia: "Engate rápido",
     card: "Engate rápido para carga e descarga.",
-    metaDescription: "Mangueira sanitária com engate rápido Camlock para carga e descarga. FlexMilk, FlexFood e FlexPharma montadas sob medida pela Pronex.",
+    metaDescription: "Mangueira sanitária com engate rápido Camlock para carga e descarga. FlexMilk, FlexFood e FlexPharma montadas sob medida.",
     h1: "Mangueira sanitária com engate rápido Camlock",
     abertura: "O Camlock é um engate rápido por alavancas. Ele liga e solta a mangueira sem ferramenta, o que agiliza operações de carga e descarga.",
     quando: "Quando a mangueira é ligada e desligada várias vezes por turno, como em caminhões-tanque e estações de transferência.",
     informe: "A bitola, o tipo de engate do ponto de ligação e, de preferência, uma foto.",
-    pendente: "Os tipos de Camlock fornecidos serão confirmados pela engenharia da Pronex. Informe o tipo que você usa no pedido.",
+    pendente: "Os tipos de Camlock fornecidos serão confirmados pela engenharia. Informe o tipo que você usa no pedido.",
   },
 ];
 

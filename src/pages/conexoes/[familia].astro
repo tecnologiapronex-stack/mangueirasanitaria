@@ -13,12 +13,12 @@ const outras = FAMILIAS.filter((x) => x.slug !== f.slug);
 const orc = `/orcamento?pontaA=${f.slug}`;
 const crumbs = [{ label: "Conexões", href: "/conexoes" }, { label: f.nome }];
 ---
-<Base title={`${f.h1} | Pronex`} description={f.metaDescription} migalhas={crumbs}>
+<Base title={`${f.h1} | Mangueiras Sanitárias`} description={f.metaDescription} migalhas={crumbs}>
   <section class="hero">
     <div class="wrap"><Migalhas itens={crumbs} /></div>
     <div class="wrap hero-in" style="padding-top:32px">
       <div class="hero-txt">
-        <span class="sobre">Conexões ConeX by Pronex · {f.nome}</span>
+        <span class="sobre">Conexões ConeX · {f.nome}</span>
         <h1>{f.h1}</h1>
         <p class="lead">{f.abertura}</p>
         <div class="destaques"><span>{f.referencia}</span><span>Inox 316 + 304</span><span>{CONDICOES.bitolas}</span></div>
@@ -26,7 +26,7 @@ const crumbs = [{ label: "Conexões", href: "/conexoes" }, { label: f.nome }];
           <a class="btn btn-pri btn-lg" href={orc}>Pedir mangueira com {f.nome} <Icone nome="seta" /></a>
         </div>
       </div>
-      <figure class="hero-fig"><div class="hero-img"><img src="/img/montagem-close.webp" alt="Terminal sanitário em inox montado na mangueira" width="238" height="232" fetchpriority="high" /></div><figcaption class="pequeno muted" style="margin-top:8px">Imagem ilustrativa de montagem. A peça de cada padrão pode ter outro formato.</figcaption></figure>
+      <figure class="hero-fig"><div class="hero-img"><img src="/img/terminais.webp" alt="Terminais sanitários em aço inox" width="332" height="317" fetchpriority="high" /></div><figcaption class="pequeno muted" style="margin-top:8px">Imagem ilustrativa de terminais. A peça de cada padrão pode ter outro formato.</figcaption></figure>
     </div>
   </section>
 

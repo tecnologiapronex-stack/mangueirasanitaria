@@ -37,7 +37,7 @@ const produtoLd = {
   description: p.description,
   brand: { "@type": "Brand", name: l.nome },
   manufacturer: { "@id": "https://mangueirasanitaria.com.br/#organizacao" },
-  image: `https://mangueirasanitaria.com.br/img/mangueira-u.webp`,
+  image: `https://mangueirasanitaria.com.br/img/montagem-close.webp`,
   variesBy: "https://schema.org/size",
 };
 ---
@@ -46,7 +46,6 @@ const produtoLd = {
     <div class="wrap"><Migalhas itens={[{ label: "Mangueiras", href: "/mangueiras-sanitarias" }, { label: l.nome }]} /></div>
     <div class="wrap hero-in" style="padding-top:32px">
       <div class="hero-txt">
-        <img src={l.logo} alt={l.nome} class="logo-linha" />
         <span class="sobre">{l.segmento}</span>
         <h1>{p.h1}</h1>
         <p class="lead">{p.abertura}</p>
@@ -59,9 +58,7 @@ const produtoLd = {
         </div>
       </div>
       <figure class="hero-fig">
-        <div class="hero-img">{l.slug === "flexmilk"
-          ? <img src="/img/mangueira-terminais.webp" alt="Mangueiras sanitárias de capa azul com terminais em aço inox conduzindo leite" width="516" height="504" fetchpriority="high" />
-          : <img src="/img/mangueira-u.webp" alt={`Mangueira sanitária ${l.nome} de capa azul com terminais em aço inox`} width="572" height="353" fetchpriority="high" />}</div>
+        <div class="hero-img"><img src="/img/montagem-close.webp" alt={`Mangueira sanitária ${l.nome} de capa azul com terminal em aço inox`} width="238" height="232" fetchpriority="high" /></div>
       </figure>
     </div>
   </section>
@@ -86,7 +83,7 @@ const produtoLd = {
     <div class="wrap pilha-lg">
       <div class="cab-secao">
         <h2 id="t-tabela">Tabela técnica</h2>
-        <p>Fonte: DataSheet Pronex, janeiro de 2025. A mesma tabela vale para FlexMilk, FlexFood e FlexPharma.</p>
+        <p>Fonte: DataSheet oficial, janeiro de 2025. A mesma tabela vale para FlexMilk, FlexFood e FlexPharma.</p>
       </div>
       <TabelaTecnica />
     </div>
@@ -98,11 +95,11 @@ const produtoLd = {
         <h2 id="t-comp">Composição</h2>
         <p>Tubo liso de borracha branca EPDM ou butílica, 100% atóxica · Reforço em camadas têxteis de alta resistência com arame helicoidal embutido · Capa de borracha sintética azul · Marcação em letras brancas.</p>
         <p class="aviso">{CONFORMIDADE}</p>
-        <div class="foto"><img src="/img/mangueira-corte.webp" alt="Corte da mangueira mostrando tubo interno branco, reforço e capa azul" width="390" height="111" loading="lazy" /></div>
+        <div class="foto"><img src="/img/mangueira-camadas.webp" alt="Corte da mangueira mostrando tubo interno branco, reforço e capa azul" width="294" height="111" loading="lazy" /></div>
       </div>
       <div class="pilha">
         <h2>Fornecimento</h2>
-        <p>Mangotes sob medida: a Pronex corta a mangueira no comprimento informado e monta as conexões escolhidas para cada extremidade.</p>
+        <p>Mangotes sob medida: cortamos a mangueira no comprimento informado e monta as conexões escolhidas para cada extremidade.</p>
         <h3 style="margin-top:12px">Conexões disponíveis para a {l.nome}</h3>
         <p>{p.conexoesTexto}</p>
         <div class="chips">{FAMILIAS.map((f) => <a href={`/conexoes/${f.slug}`}>{f.nome}</a>)}</div>
@@ -135,7 +132,6 @@ const produtoLd = {
 </Base>
 
 <style>
-  .logo-linha { height: 64px; width: auto; object-fit: contain; object-position: left; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chips a { font: 500 14px/1 var(--mono); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--linha); background: #fff; text-decoration: none; color: var(--azul-escuro); }
   .chips a:hover { border-color: var(--azul); }

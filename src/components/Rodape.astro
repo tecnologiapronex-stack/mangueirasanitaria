@@ -7,8 +7,8 @@ const temCookies = Boolean(import.meta.env.PUBLIC_GTM_ID);
   <div class="wrap">
     <div class="rod-topo">
       <div class="rod-marca">
-        <img src="/img/logo-pronex.webp" alt="Pronex" width="460" height="109" loading="lazy" />
-        <p><strong>Mangueiras Sanitárias é um canal especializado do Grupo Pronex.</strong></p>
+        <p class="rod-nome"><img src="/favicon.svg" alt="" width="32" height="32" loading="lazy" /> Mangueiras Sanitárias</p>
+        <p>Mangueiras Sanitárias faz parte do Grupo Pronex.</p>
         <address>
           <a href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem="rodape">{CONTATO.telefone}</a><br />
           <a href={`mailto:${CONTATO.email}`} data-evento="contact_click" data-canal="email" data-origem="rodape">{CONTATO.email}</a><br />
@@ -41,14 +41,13 @@ const temCookies = Boolean(import.meta.env.PUBLIC_GTM_ID);
             <li><a href="/sobre">Sobre</a></li>
             <li><a href="/politica-de-privacidade">Política de privacidade</a></li>
             {temCookies && <li><button type="button" class="link-cookies" data-abrir-cookies>Preferências de cookies</button></li>}
-            <li><a href={EMPRESA.siteInstitucional} target="_blank" rel="noopener">pronex.com.br <span aria-hidden="true">↗</span><span class="sr-only">(abre outro site)</span></a></li>
           </ul>
         </div>
       </nav>
     </div>
     <div class="rod-legal">
       <p>{EMPRESA.razaoSocial} · CNPJ {EMPRESA.cnpj}<br />{EMPRESA.endereco} · {EMPRESA.bairro} · {EMPRESA.cidade}, {EMPRESA.uf} · CEP {EMPRESA.cep}</p>
-      <p>© {ano} {SITE.marca}. {SITE.tagline}.</p>
+      <p>© {ano} {SITE.marca}.</p>
     </div>
   </div>
 </footer>
@@ -60,8 +59,8 @@ const temCookies = Boolean(import.meta.env.PUBLIC_GTM_ID);
   .link-cookies { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
   .rod-topo { display: grid; gap: 40px; grid-template-columns: minmax(260px, 1fr) 2fr; }
   .rod-marca { display: flex; flex-direction: column; gap: 14px; }
-  .rod-marca img { height: 34px; width: auto; background: #fff; padding: 8px 12px; border-radius: 8px; box-sizing: content-box; }
-  .rod-marca strong { color: #fff; }
+  .rod-nome { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 600; font-size: 18px; }
+  .rod-nome img { width: 32px; height: 32px; }
   address { font-style: normal; line-height: 1.9; }
   .rod-cols { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .rod-cols h2 { font: 500 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #9cc3ee; margin-bottom: 14px; }

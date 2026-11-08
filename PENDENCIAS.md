@@ -10,6 +10,6 @@
 | 6 | Horário de atendimento do WhatsApp | pop-up | Não exibido (`CONFIG.horario` vazio) |
 | 7 | PDFs com contatos divergentes do site | `/materiais-tecnicos` | Downloads desligados; documento é pedido pelo WhatsApp |
 | 8 | Prazo de guarda dos dados e encarregado (DPO) | `/politica-de-privacidade` | Marcado como [a definir]; revisão jurídica |
-| 9 | Fotos em alta resolução | todas | Imagens dos PDFs (até 600 px) |
+| 9 | Fotos em alta resolução e sem a marcação Pronex na capa | todas | Só restaram fotos de terminais e um close da mangueira sem a faixa impressa; fotos com a marcação foram retiradas |
 | 10 | ID do GTM / GA4 | todas | Sem medição até definir `PUBLIC_GTM_ID` |
 | 11 | Acesso SSH da Hostinger e zona DNS | publicação | Workflow pronto, desligado |
