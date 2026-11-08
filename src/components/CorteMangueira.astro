@@ -1,110 +1,54 @@
 ---
 /**
- * Ilustração técnica (vetor) das camadas da mangueira, conforme o DataSheet:
- * capa de borracha sintética azul, reforço têxtil, arame helicoidal e tubo branco atóxico.
- * É um desenho esquemático, não uma foto de produto.
+ * Imagem real da mangueira em corte, extraída do DataSheet oficial (jan/2025),
+ * com as chamadas das camadas: capa azul, reforço têxtil, arame helicoidal e tubo atóxico.
+ * A marca do fabricante na faixa branca foi retirada da imagem (regra de marca do site).
  */
+const chamadas = [
+  { t: "Capa azul", x: 24, lado: "cima" },
+  { t: "Reforço têxtil", x: 48, lado: "baixo" },
+  { t: "Arame helicoidal", x: 66, lado: "cima" },
+  { t: "Tubo atóxico", x: 90, lado: "baixo" },
+];
 ---
-<figure class="corte" aria-labelledby="corte-leg">
-  <svg viewBox="24 14 612 340" role="img" aria-labelledby="corte-titulo corte-desc">
-    <title id="corte-titulo">Ilustração das camadas da mangueira sanitária</title>
-    <desc id="corte-desc">Desenho em corte escalonado: capa azul, reforço têxtil, arame helicoidal e tubo interno branco.</desc>
-    <defs>
-      <linearGradient id="g-capa" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#3d8fe0" />
-        <stop offset=".35" stop-color="#1f6fc4" />
-        <stop offset=".75" stop-color="#0d4a92" />
-        <stop offset="1" stop-color="#0a3a75" />
-      </linearGradient>
-      <linearGradient id="g-textil" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#e9edf1" />
-        <stop offset=".5" stop-color="#b9c3cd" />
-        <stop offset="1" stop-color="#7d8a97" />
-      </linearGradient>
-      <linearGradient id="g-arame" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f4f6f8" />
-        <stop offset=".5" stop-color="#c9d1d8" />
-        <stop offset="1" stop-color="#8a96a3" />
-      </linearGradient>
-      <linearGradient id="g-tubo" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffffff" />
-        <stop offset=".55" stop-color="#eef2f6" />
-        <stop offset="1" stop-color="#b7c2cd" />
-      </linearGradient>
-      <radialGradient id="g-furo" cx=".45" cy=".5" r=".6">
-        <stop offset="0" stop-color="#0b2f5b" />
-        <stop offset="1" stop-color="#16406f" />
-      </radialGradient>
-      <pattern id="p-trama" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-        <rect width="8" height="8" fill="transparent" />
-        <line x1="0" y1="0" x2="0" y2="8" stroke="#5e6b78" stroke-width="1.2" opacity=".45" />
-      </pattern>
-      <pattern id="p-trama2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
-        <line x1="0" y1="0" x2="0" y2="8" stroke="#5e6b78" stroke-width="1.2" opacity=".35" />
-      </pattern>
-      <clipPath id="c-arame"><rect x="372" y="112" width="96" height="136" /></clipPath>
-      <filter id="f-sombra" x="-10%" y="-10%" width="120%" height="140%">
-        <feGaussianBlur stdDeviation="14" />
-      </filter>
-    </defs>
-
-    <!-- sombra -->
-    <ellipse cx="330" cy="300" rx="280" ry="16" fill="#000" opacity=".35" filter="url(#f-sombra)" />
-
-    <!-- tubo interno (mais ao fundo à direita) -->
-    <rect x="452" y="124" width="150" height="112" fill="url(#g-tubo)" />
-    <ellipse cx="602" cy="180" rx="22" ry="56" fill="#f7f9fb" stroke="#c9d2db" />
-    <ellipse cx="602" cy="180" rx="15" ry="41" fill="url(#g-furo)" />
-
-    <!-- arame helicoidal -->
-    <rect x="372" y="112" width="96" height="136" fill="url(#g-arame)" />
-    <g clip-path="url(#c-arame)" stroke="#6f7c89" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75">
-      <path d="M368 252 L392 108" /><path d="M392 252 L416 108" /><path d="M416 252 L440 108" /><path d="M440 252 L464 108" /><path d="M464 252 L488 108" />
-    </g>
-    <g clip-path="url(#c-arame)" stroke="#ffffff" stroke-width="1.5" fill="none" opacity=".7">
-      <path d="M366 252 L390 108" /><path d="M390 252 L414 108" /><path d="M414 252 L438 108" /><path d="M438 252 L462 108" />
-    </g>
-    <ellipse cx="468" cy="180" rx="27" ry="68" fill="none" stroke="#9aa6b2" stroke-width="1" opacity=".6" />
-
-    <!-- reforço têxtil -->
-    <rect x="290" y="100" width="90" height="160" fill="url(#g-textil)" />
-    <rect x="290" y="100" width="90" height="160" fill="url(#p-trama)" />
-    <rect x="290" y="100" width="90" height="160" fill="url(#p-trama2)" />
-    <ellipse cx="380" cy="180" rx="32" ry="80" fill="none" stroke="#8b97a3" stroke-width="1" opacity=".6" />
-
-    <!-- capa azul -->
-    <rect x="70" y="86" width="230" height="188" fill="url(#g-capa)" />
-    <rect x="70" y="98" width="230" height="10" fill="#ffffff" opacity=".12" />
-    <ellipse cx="300" cy="180" rx="38" ry="94" fill="#1b5fae" stroke="#0a3a75" />
-    <ellipse cx="300" cy="180" rx="32" ry="80" fill="url(#g-textil)" opacity=".9" />
-    <ellipse cx="70" cy="180" rx="38" ry="94" fill="#0f4f9c" />
-    <ellipse cx="70" cy="180" rx="38" ry="94" fill="none" stroke="#5aa2ea" stroke-width="1.5" opacity=".6" />
-
-    <!-- chamadas -->
-    <g class="cham" font-family="IBM Plex Mono, monospace" font-size="13" fill="#cfe0f5">
-      <line x1="170" y1="86" x2="170" y2="40" stroke="#6fa8e6" />
-      <circle cx="170" cy="86" r="4" fill="#9cc3ee" />
-      <text x="170" y="30" text-anchor="middle">Capa azul</text>
-
-      <line x1="335" y1="100" x2="335" y2="40" stroke="#6fa8e6" />
-      <circle cx="335" cy="100" r="4" fill="#9cc3ee" />
-      <text x="335" y="30" text-anchor="middle">Reforço têxtil</text>
-
-      <line x1="420" y1="248" x2="420" y2="322" stroke="#6fa8e6" />
-      <circle cx="420" cy="248" r="4" fill="#9cc3ee" />
-      <text x="420" y="342" text-anchor="middle">Arame helicoidal</text>
-
-      <line x1="530" y1="124" x2="530" y2="40" stroke="#6fa8e6" />
-      <circle cx="530" cy="124" r="4" fill="#9cc3ee" />
-      <text x="530" y="30" text-anchor="middle">Tubo atóxico</text>
-    </g>
-  </svg>
-  <figcaption id="corte-leg">Ilustração esquemática das camadas, conforme o DataSheet oficial.</figcaption>
+<figure class="corte">
+  <div class="corte-palco">
+    <img
+      src="/img/mangueira-corte-real-800.webp"
+      srcset="/img/mangueira-corte-real-800.webp 772w, /img/mangueira-corte-real-1200.webp 1158w"
+      sizes="(max-width: 920px) 92vw, 560px"
+      width="772"
+      height="214"
+      alt="Corte da mangueira sanitária: capa azul, reforço têxtil, arame helicoidal e tubo interno branco"
+      fetchpriority="high"
+    />
+    {chamadas.map((c) => (
+      <span class:list={["cham", `cham-${c.lado}`]} style={`left:${c.x}%`} aria-hidden="true">
+        <span class="cham-t">{c.t}</span>
+      </span>
+    ))}
+  </div>
+  <figcaption>Mangueira em corte, conforme o DataSheet oficial.</figcaption>
 </figure>
 
 <style>
-  .corte { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-  .corte svg { width: 100%; height: auto; overflow: visible; }
-  @media (max-width: 600px) { .corte :global(.cham text) { font-size: 19px; } }
+  .corte { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .corte-palco { position: relative; padding: 64px 0; }
+  .corte-palco img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.45)); }
+  .cham { position: absolute; width: 0; display: flex; flex-direction: column; align-items: center; }
+  .cham::before { content: ""; width: 1px; height: 34px; background: #6fa8e6; order: 1; }
+  .cham::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #9cc3ee; box-shadow: 0 0 0 3px rgba(156, 195, 238, 0.25); }
+  .cham-cima { top: 14px; }
+  .cham-cima::after { order: 2; margin-top: -2px; }
+  .cham-cima .cham-t { order: 0; margin-bottom: 6px; }
+  .cham-baixo { bottom: 14px; }
+  .cham-baixo::after { order: 0; margin-bottom: -2px; }
+  .cham-baixo .cham-t { order: 2; margin-top: 6px; }
+  .cham-t { white-space: nowrap; font: 500 13px/1 var(--mono); color: #cfe0f5; }
   .corte figcaption { font: 400 12.5px/1.4 var(--mono); color: #8fb2da; text-align: center; }
+  @media (max-width: 600px) {
+    .corte-palco { padding: 52px 0; }
+    .cham::before { height: 24px; }
+    .cham-t { font-size: 11.5px; }
+  }
 </style>
