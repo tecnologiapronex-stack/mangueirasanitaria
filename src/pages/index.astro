@@ -3,24 +3,39 @@ import Base from "../layouts/Base.astro";
 import Icone from "../components/Icone.astro";
 import Faq from "../components/Faq.astro";
 import FaixaContato from "../components/FaixaContato.astro";
-import { LINHAS, FAMILIAS } from "../data/site";
+import CorteMangueira from "../components/CorteMangueira.astro";
+import { FAMILIAS, CONSTRUCAO, CONTATO, whatsappUrl, WHATSAPP_SAUDACAO } from "../data/site";
 import { faqLd } from "../scripts/ld";
 
-const segmentos = [
-  { nome: "Laticínios", texto: "Condução de leite e derivados em laticínios e cooperativas.", href: "/flexmilk", icone: "M8 3h8M9 3v4l-3 4v10h12V11l-3-4V3M6 14h12" },
-  { nome: "Alimentos e bebidas", texto: "Transferência de bebidas, sucos, óleos e insumos alimentícios líquidos.", href: "/flexfood", icone: "M7 3h10l-1 18H8L7 3zM7.5 9h9" },
-  { nome: "Indústria farmacêutica", texto: "Transferência de produtos em ambientes onde pureza e higiene orientam a especificação.", href: "/flexpharma", icone: "M4 12.5a3.5 3.5 0 0 1 3.5-3.5h9a3.5 3.5 0 0 1 0 7h-9A3.5 3.5 0 0 1 4 12.5zM12 9v7" },
-  { nome: "Indústria cosmética", texto: "Transferência de produtos a granel em linhas de fabricação e envase.", href: "/flexpharma", icone: "M9 3h6v4H9zM7 7h10v14H7z" },
+const specs = [
+  { v: "10", u: "bar", l: "Pressão de trabalho" },
+  { v: "0,9", u: "bar", l: "Vácuo em sucção" },
+  { v: "−30 a 120", u: "°C", l: "Temperatura de trabalho" },
+  { v: '3/4" a 3"', u: "", l: "Bitolas disponíveis" },
 ];
 
-const especificar = [
-  ["Fluido", "o que passa pela mangueira e em que concentração."],
-  ["Temperatura", "de operação e de limpeza."],
-  ["Pressão ou vácuo", "a mangueira trabalha em descarga, em sucção ou nos dois?"],
-  ["Diâmetro", "bitola da linha ou da conexão existente."],
-  ["Comprimento", "distância real entre os pontos, com folga para manuseio."],
-  ["Conexões A e B", "padrão de cada extremidade; podem ser diferentes."],
-  ["Limpeza", "método (CIP, vapor, manual), produtos e temperaturas."],
+const linhas = [
+  {
+    slug: "flexmilk", nome: "FlexMilk", n: "01", segmento: "Laticínios",
+    texto: "Para a condução de leite e derivados em laticínios e cooperativas. Tubo interno liso, que facilita a limpeza entre lotes.",
+    usos: ["Recepção de leite", "Transferência entre tanques", "Envase"],
+  },
+  {
+    slug: "flexfood", nome: "FlexFood", n: "02", segmento: "Alimentos e bebidas",
+    texto: "Para alimentos e bebidas em fábricas, cervejarias e envasadoras, com tubo atóxico que não transfere sabor ou odor ao produto.",
+    usos: ["Sucos e refrigerantes", "Cerveja e vinho", "Óleos e gorduras"],
+  },
+  {
+    slug: "flexpharma", nome: "FlexPharma", n: "03", segmento: "Farmacêutico e cosmético",
+    texto: "Para transferência de produtos em ambientes farmacêuticos e cosméticos, onde pureza e higiene orientam a especificação.",
+    usos: ["Tanques e reatores", "Produtos a granel", "Linhas de envase"],
+  },
+];
+
+const passos = [
+  { t: "Monte o pedido", d: "Linha, bitola, comprimento e as duas pontas, em quatro etapas rápidas." },
+  { t: "Envie em um toque", d: "O pedido abre pronto no WhatsApp ou no seu e-mail. Fotos da conexão atual ajudam." },
+  { t: "Receba a indicação técnica", d: "A equipe confere fluido, temperatura, limpeza e conexões e retorna com a proposta." },
 ];
 
 const faq = [
@@ -36,104 +51,141 @@ const faq = [
   description="Mangueiras sanitárias atóxicas FlexMilk, FlexFood e FlexPharma e conexões Tri-Clamp, SMS, DIN, RJT, BSP, NPT e Camlock. Especifique com a nossa equipe técnica."
   jsonld={[faqLd(faq)]}
 >
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div class="hero-txt">
-        <span class="sobre">FlexMilk · FlexFood · FlexPharma</span>
-        <h1>Mangueiras sanitárias e conexões para o seu processo industrial.</h1>
-        <p class="lead">Conheça as linhas FlexMilk, FlexFood e FlexPharma e consulte a nossa equipe para especificar mangueiras e conexões conforme sua aplicação.</p>
+  <!-- ABERTURA -->
+  <section class="h-hero">
+    <div class="h-grade" aria-hidden="true"></div>
+    <div class="wrap h-hero-in">
+      <div class="h-hero-txt rev">
+        <span class="h-pilula"><span class="h-ponto"></span> FlexMilk · FlexFood · FlexPharma</span>
+        <h1>Mangueiras sanitárias, <span class="h-destaque">especificadas</span> para o seu processo.</h1>
+        <p class="h-lead">Linhas atóxicas para laticínios, alimentos, bebidas, farma e cosméticos, montadas sob medida com a conexão do seu equipamento.</p>
         <div class="botoes">
-          <a class="btn btn-pri btn-lg" href="/orcamento">Solicitar orçamento <Icone nome="seta" /></a>
-          <a class="btn btn-sec btn-lg" href="#linhas">Conhecer as linhas</a>
+          <a class="btn btn-lg h-btn-pri" href="/orcamento">Solicitar orçamento <Icone nome="seta" /></a>
+          <a class="btn btn-lg h-btn-sec" href={whatsappUrl(WHATSAPP_SAUDACAO)} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="home_hero"><Icone nome="wa" /> Falar com um especialista</a>
         </div>
-        <div class="selos"><span>Atendimento técnico consultivo</span><span>Mangotes sob medida</span><span>Atendimento para todo o Brasil</span></div>
       </div>
-      <figure class="hero-fig">
-        <div class="hero-img">
-          <img src="/img/montagem-close.webp" alt="Mangueira sanitária de capa azul com terminal em aço inox" width="238" height="232" fetchpriority="high" />
+      <div class="h-hero-fig rev rev-2">
+        <CorteMangueira />
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="h-specs rev rev-3">
+        {specs.map((s) => (
+          <div class="h-spec">
+            <dt>{s.l}</dt>
+            <dd><span class="h-num">{s.v}</span>{s.u && <span class="h-un">{s.u}</span>}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="h-fonte">Mesmos valores para as três linhas · Fonte: DataSheet oficial, jan/2025</p>
+    </div>
+  </section>
+
+  <!-- LINHAS -->
+  <section class="secao h-linhas" id="linhas" aria-labelledby="t-linhas">
+    <div class="wrap pilha-lg">
+      <div class="h-cab rev">
+        <span class="sobre">Escolha pelo seu processo</span>
+        <h2 id="t-linhas">Uma construção. Três ambientes de aplicação.</h2>
+        <p>As três linhas têm a mesma construção e a mesma ficha técnica. Cada uma é dedicada a um ambiente, para você encontrar informação e atendimento voltados ao seu processo.</p>
+      </div>
+      <div class="h-cards">
+        {linhas.map((l, i) => (
+          <a class={`h-card rev rev-${i + 1}`} href={`/${l.slug}`} data-evento="view_line" data-linha={l.slug} data-origem="home">
+            <div class="h-card-topo">
+              <span class="h-card-n">{l.n}</span>
+              <span class="h-card-seg">{l.segmento}</span>
+            </div>
+            <h3>{l.nome}</h3>
+            <p>{l.texto}</p>
+            <ul>{l.usos.map((u) => <li>{u}</li>)}</ul>
+            <span class="h-card-link">Ver a linha {l.nome} <Icone nome="seta" /></span>
+          </a>
+        ))}
+      </div>
+      <p class="h-comparar rev"><a href="/mangueiras-sanitarias#comparar">Comparar as três linhas lado a lado →</a></p>
+    </div>
+  </section>
+
+  <!-- CONSTRUÇÃO -->
+  <section class="secao branco" aria-labelledby="t-constr">
+    <div class="wrap h-constr">
+      <div class="pilha rev">
+        <span class="sobre">Construção</span>
+        <h2 id="t-constr">Quatro camadas, cada uma com uma função.</h2>
+        <p class="lead">O tubo interno liso e atóxico protege o produto. O reforço e o arame mantêm a mangueira aberta na sucção. A capa aguenta o dia a dia do piso de fábrica.</p>
+        <div class="h-foto-corte">
+          <img src="/img/mangueira-camadas.webp" alt="Corte real da mangueira: capa azul, reforço têxtil, arame e tubo interno branco" width="278" height="111" loading="lazy" />
         </div>
-      </figure>
-    </div>
-  </section>
-
-  <section class="secao" aria-labelledby="t-aplicacao">
-    <div class="wrap pilha-lg">
-      <div class="cab-secao">
-        <h2 id="t-aplicacao">Qual é a sua aplicação?</h2>
-        <p>Comece pelo segmento e veja as linhas que podem ser avaliadas para o seu processo.</p>
       </div>
-      <div class="grade">
-        {segmentos.map((s) => (
-          <a class="cartao" href={s.href}>
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--azul)" stroke-width="1.6" aria-hidden="true"><path d={s.icone} /></svg>
-            <h3>{s.nome}</h3>
-            <p>{s.texto}</p>
-          </a>
+      <ol class="h-camadas rev rev-2">
+        {CONSTRUCAO.map((c, i) => (
+          <li>
+            <span class="h-camada-n">{String(i + 1).padStart(2, "0")}</span>
+            <div><h3>{c.item}</h3><p>{c.texto}</p></div>
+          </li>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="secao branco" id="linhas" aria-labelledby="t-linhas">
-    <div class="wrap pilha-lg">
-      <div class="cab-secao">
-        <h2 id="t-linhas">Três linhas, três ambientes de aplicação</h2>
-        <p>As linhas FlexMilk, FlexFood e FlexPharma têm a mesma construção e a mesma ficha técnica. Cada uma é dedicada a um ambiente de aplicação, para que você encontre informações e atendimento voltados ao seu processo.</p>
-      </div>
-      <div class="grade-3">
-        {LINHAS.map((l) => (
-          <a class="cartao linha-card" href={`/${l.slug}`} data-evento="view_line" data-linha={l.slug} data-origem="home">
-            <h3 class="linha-nome">{l.nome}</h3>
-            <span class="etiqueta">{l.segmento}</span>
-            <p>{l.resumo}</p>
-            <span class="seta">Ver a linha {l.nome} →</span>
-          </a>
-        ))}
-      </div>
-      <p><a href="/mangueiras-sanitarias#comparar">Comparar as linhas</a></p>
-    </div>
-  </section>
-
-  <section class="secao" aria-labelledby="t-conex">
-    <div class="wrap duas">
-      <div class="pilha">
-        <h2 id="t-conex">Conexões ConeX</h2>
-        <p class="lead">Kits para montar a mangueira no padrão do seu equipamento, com espigão em aço inox 316 na parte em contato com o produto e capa em inox 304.</p>
-        <div class="aviso"><strong>Medida nominal igual não garante compatibilidade.</strong> Na dúvida, envie uma foto da conexão que você já usa.</div>
-        <div class="foto"><img src="/img/terminais.webp" alt="Terminais sanitários em aço inox" width="332" height="317" loading="lazy" /></div>
-      </div>
-      <div class="grade" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-        {FAMILIAS.map((f) => (
-          <a class="cartao" href={`/conexoes/${f.slug}`}>
-            <h3>{f.nome}</h3>
-            <span class="etiqueta">{f.referencia}</span>
-            <p>{f.card}</p>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="secao branco" aria-labelledby="t-espec">
-    <div class="wrap pilha-lg">
-      <div class="cab-secao">
-        <h2 id="t-espec">O que informar para especificar</h2>
-        <p>Quanto mais completo o pedido, mais rápida a análise. Se não souber algum dado, a nossa equipe ajuda a levantar.</p>
-      </div>
-      <ol class="lista-num">
-        {especificar.map(([t, d]) => <li><strong>{t}</strong>: {d}</li>)}
       </ol>
-      <div><a class="btn btn-pri btn-lg" href="/orcamento">Começar a especificação <Icone nome="seta" /></a></div>
     </div>
   </section>
 
-  <section class="secao" aria-labelledby="t-atendimento">
-    <div class="wrap"><div class="pilha" style="max-width:860px">
-      <span class="sobre">Atendimento técnico</span>
-      <h2 id="t-atendimento">Especificação com quem conhece o processo</h2>
-      <p class="lead">Atendemos indústrias alimentícias, farmacêuticas, cosméticas e químicas em todo o Brasil. Itens "conforme o modelo" ou "sob consulta" são definidos no dimensionamento feito pela nossa engenharia, de acordo com a aplicação.</p>
-      <p><a href="/sobre">Quem somos</a></p>
-    </div></div>
+  <!-- CONEXÕES -->
+  <section class="secao h-conex" aria-labelledby="t-conex">
+    <div class="wrap pilha-lg">
+      <div class="h-conex-cab">
+        <div class="h-cab rev">
+          <span class="sobre">Conexões ConeX</span>
+          <h2 id="t-conex">A ponta certa para o seu equipamento.</h2>
+          <p>Kits com espigão em aço inox 316 na parte em contato com o produto e capa em inox 304, montados na mangueira na medida pedida. Cada ponta pode ter um padrão diferente.</p>
+        </div>
+        <figure class="h-conex-foto rev rev-2"><img src="/img/terminais.webp" alt="Terminais sanitários em aço inox" width="332" height="317" loading="lazy" /></figure>
+      </div>
+      <div class="h-tiles">
+        {FAMILIAS.map((f, i) => (
+          <a class={`h-tile rev rev-${(i % 4) + 1}`} href={`/conexoes/${f.slug}`} data-evento="view_connection" data-origem={f.slug}>
+            <span class="h-tile-nome">{f.nome}</span>
+            <span class="h-tile-ref">{f.referencia}</span>
+            <span class="h-tile-seta" aria-hidden="true">→</span>
+          </a>
+        ))}
+        <a class="h-tile h-tile-guia rev rev-4" href="/conexoes#identificar">
+          <span class="h-tile-nome">Não sabe qual é a sua?</span>
+          <span class="h-tile-ref">Guia de identificação</span>
+          <span class="h-tile-seta" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="h-aviso-escuro rev"><strong>Medida nominal igual não garante compatibilidade.</strong> Na dúvida, envie uma foto da conexão que você já usa.</p>
+    </div>
+  </section>
+
+  <!-- COMO PEDIR -->
+  <section class="secao" aria-labelledby="t-pedir">
+    <div class="wrap pilha-lg">
+      <div class="h-cab rev">
+        <span class="sobre">Como pedir</span>
+        <h2 id="t-pedir">Do pedido à proposta, sem complicação.</h2>
+      </div>
+      <ol class="h-passos">
+        {passos.map((p, i) => (
+          <li class={`rev rev-${i + 1}`}>
+            <span class="h-passo-n">{i + 1}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="h-info rev">
+        <p><strong>Tenha em mãos, se puder:</strong></p>
+        <ul class="h-chips">
+          <li>Fluido e concentração</li><li>Temperatura de operação e de limpeza</li><li>Pressão ou vácuo</li><li>Bitola</li><li>Comprimento</li><li>Conexões A e B</li><li>Método de limpeza</li>
+        </ul>
+        <p class="pequeno muted">Se não souber algum dado, a nossa equipe ajuda a levantar.</p>
+      </div>
+      <div class="botoes rev">
+        <a class="btn btn-pri btn-lg" href="/orcamento">Começar o pedido <Icone nome="seta" /></a>
+        <a class="btn btn-sec btn-lg" href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem="home_pedir"><Icone nome="tel" /> {CONTATO.telefone}</a>
+      </div>
+    </div>
   </section>
 
   <Faq itens={faq} />
@@ -141,5 +193,167 @@ const faq = [
 </Base>
 
 <style>
-  .linha-card .linha-nome { font-size: 26px; color: var(--azul-escuro); letter-spacing: -0.02em; }
+  /* ---------- Abertura ---------- */
+  .h-hero {
+    position: relative; overflow: hidden; color: #fff;
+    background:
+      radial-gradient(900px 500px at 78% 30%, rgba(0, 120, 208, 0.45), transparent 65%),
+      radial-gradient(700px 400px at 10% 110%, rgba(0, 99, 196, 0.35), transparent 60%),
+      linear-gradient(180deg, #0b2f5b 0%, #071f3f 100%);
+    padding-bottom: 56px;
+  }
+  .h-grade {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(156, 195, 238, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(156, 195, 238, 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 75%);
+  }
+  .h-hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 40px; align-items: center; padding-top: 80px; padding-bottom: 48px; }
+  .h-hero-txt { display: flex; flex-direction: column; gap: 26px; }
+  .h-pilula { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(156, 195, 238, 0.35); background: rgba(255, 255, 255, 0.06); font: 500 13px/1 var(--mono); letter-spacing: 0.06em; color: #cfe0f5; }
+  .h-ponto { width: 8px; height: 8px; border-radius: 50%; background: #4fb3ff; box-shadow: 0 0 0 4px rgba(79, 179, 255, 0.2); }
+  .h-hero h1 { color: #fff; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.03em; }
+  .h-destaque { background: linear-gradient(90deg, #7cc4ff, #3d9bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .h-lead { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; color: #c9d9ee; max-width: 560px; }
+  .h-btn-pri { background: #fff; color: var(--azul-faixa); }
+  .h-btn-pri:hover { background: var(--azul-claro); color: var(--azul-faixa); }
+  .h-btn-sec { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+  .h-btn-sec:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+  .h-btn-sec :global(svg) { color: #4ade80; }
+  .h-hero-fig { min-width: 0; }
+
+  .h-specs { position: relative; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid rgba(156, 195, 238, 0.22); border-radius: 16px; background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(6px); }
+  .h-spec { padding: 22px 24px; display: flex; flex-direction: column-reverse; gap: 6px; }
+  .h-spec + .h-spec { border-left: 1px solid rgba(156, 195, 238, 0.18); }
+  .h-spec dt { font-size: 14px; color: #9fb8d6; }
+  .h-spec dd { margin: 0; display: flex; align-items: baseline; gap: 6px; }
+  .h-num { font: 600 clamp(28px, 2.8vw, 40px)/1 var(--sans); color: #fff; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .h-un { font: 500 15px/1 var(--mono); color: #7cc4ff; }
+  .h-fonte { margin-top: 14px; font: 400 12.5px/1.4 var(--mono); color: #7f9cc0; }
+
+  /* ---------- Cabeçalhos de seção ---------- */
+  .h-cab { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  .h-cab h2 { font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -0.025em; }
+  .h-cab p { font-size: 18px; color: var(--texto); }
+
+  /* ---------- Linhas ---------- */
+  .h-cards { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .h-card {
+    position: relative; display: flex; flex-direction: column; gap: 14px; padding: 28px; min-height: 360px;
+    background: #fff; border: 1px solid var(--linha); border-radius: 18px; color: var(--tinta); text-decoration: none;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; overflow: hidden;
+  }
+  .h-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--azul), #4fb3ff); transform: scaleX(0.25); transform-origin: left; transition: transform .35s ease; }
+  .h-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(11, 47, 91, 0.12); border-color: var(--azul-borda); color: var(--tinta); }
+  .h-card:hover::before { transform: scaleX(1); }
+  .h-card-topo { display: flex; justify-content: space-between; align-items: center; }
+  .h-card-n { font: 500 13px/1 var(--mono); color: var(--texto-2); }
+  .h-card-seg { font: 500 12.5px/1 var(--mono); padding: 7px 10px; border-radius: 999px; background: var(--azul-claro); color: var(--azul-escuro); }
+  .h-card h3 { font-size: 34px; letter-spacing: -0.03em; color: var(--azul-faixa); margin-top: 18px; }
+  .h-card p { color: var(--texto); font-size: 16px; }
+  .h-card ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .h-card li { font-size: 14.5px; color: var(--texto-2); padding-left: 18px; position: relative; }
+  .h-card li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 2px; background: var(--azul); }
+  .h-card-link { margin-top: auto; padding-top: 12px; display: inline-flex; align-items: center; gap: 8px; color: var(--azul); font-weight: 600; }
+  .h-card-link :global(svg) { width: 18px; height: 18px; transition: transform .2s; }
+  .h-card:hover .h-card-link :global(svg) { transform: translateX(4px); }
+  .h-comparar a { font-weight: 600; }
+
+  /* ---------- Construção ---------- */
+  .h-constr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .h-foto-corte { margin-top: 12px; border-radius: 16px; background: radial-gradient(circle at 50% 50%, #fff, #eef1f4 80%); border: 1px solid var(--linha); padding: 28px; display: flex; justify-content: center; }
+  .h-foto-corte img { width: 100%; max-width: 420px; }
+  .h-camadas { list-style: none; padding: 0; display: flex; flex-direction: column; }
+  .h-camadas li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-top: 1px solid var(--linha); }
+  .h-camadas li:last-child { border-bottom: 1px solid var(--linha); }
+  .h-camada-n { font: 500 15px/1 var(--mono); color: var(--azul); padding-top: 4px; }
+  .h-camadas h3 { font-size: 19px; margin-bottom: 6px; }
+  .h-camadas p { color: var(--texto); font-size: 15.5px; }
+
+  /* ---------- Conexões ---------- */
+  .h-conex { background: linear-gradient(180deg, #0b2f5b, #082546); color: #fff; }
+  .h-conex .sobre { color: #9cc3ee; }
+  .h-conex h2 { color: #fff; }
+  .h-conex .h-cab p { color: #c9d9ee; }
+  .h-conex-cab { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .h-conex-foto { margin: 0; border-radius: 18px; background: radial-gradient(circle at 50% 45%, #ffffff 0%, #dfe6ee 80%); padding: 20px; display: flex; justify-content: center; max-width: 380px; justify-self: end; }
+  .h-conex-foto img { max-height: 240px; width: auto; }
+  .h-tiles { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .h-tile {
+    position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 22px; min-height: 120px;
+    border: 1px solid rgba(156, 195, 238, 0.22); border-radius: 14px; background: rgba(255, 255, 255, 0.04); color: #fff; text-decoration: none;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .h-tile:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(156, 195, 238, 0.55); transform: translateY(-2px); color: #fff; }
+  .h-tile-nome { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; padding-right: 24px; }
+  .h-tile-ref { font: 400 13px/1.4 var(--mono); color: #9fb8d6; }
+  .h-tile-seta { position: absolute; right: 18px; top: 20px; color: #7cc4ff; transition: transform .2s; }
+  .h-tile:hover .h-tile-seta { transform: translateX(3px); }
+  .h-tile-guia { background: linear-gradient(135deg, rgba(0, 120, 208, 0.45), rgba(0, 99, 196, 0.15)); border-color: rgba(124, 196, 255, 0.45); }
+  .h-aviso-escuro { padding: 16px 20px; border-left: 3px solid #4fb3ff; background: rgba(255, 255, 255, 0.05); border-radius: 0 10px 10px 0; color: #c9d9ee; font-size: 15.5px; }
+  .h-aviso-escuro strong { color: #fff; }
+
+  /* ---------- Como pedir ---------- */
+  .h-passos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; position: relative; }
+  .h-passos::before { content: ""; position: absolute; left: 28px; right: calc((100% - 40px) / 3 - 28px); top: 28px; height: 2px; background: repeating-linear-gradient(90deg, var(--azul-borda) 0 8px, transparent 8px 14px); z-index: 0; }
+  .h-passos li { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+  .h-passo-n { width: 56px; height: 56px; border-radius: 50%; background: var(--azul); color: #fff; font: 600 20px/56px var(--mono); text-align: center; box-shadow: 0 0 0 8px var(--fundo); margin-bottom: 10px; }
+  .h-passos h3 { font-size: 21px; }
+  .h-passos p { color: var(--texto); font-size: 16px; max-width: 340px; }
+  .h-info { display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #fff; border: 1px solid var(--linha); border-radius: 16px; }
+  .h-chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .h-chips li { font-size: 14.5px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--linha); background: var(--fundo); }
+
+  /* ---------- Revelação ao rolar ---------- */
+  :global(html.js) .rev { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+  :global(html.js) .rev.visivel { opacity: 1; transform: none; }
+  :global(html.js) .rev-2 { transition-delay: .08s; }
+  :global(html.js) .rev-3 { transition-delay: .16s; }
+  :global(html.js) .rev-4 { transition-delay: .24s; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .rev { opacity: 1; transform: none; transition: none; }
+    .h-card, .h-tile, .h-card::before { transition: none; }
+  }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width: 1080px) {
+    .h-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 960px) {
+    .h-hero-in { grid-template-columns: 1fr; padding-top: 48px; gap: 32px; }
+    .h-specs { grid-template-columns: repeat(2, 1fr); }
+    .h-spec:nth-child(3) { border-left: 0; }
+    .h-spec:nth-child(n + 3) { border-top: 1px solid rgba(156, 195, 238, 0.18); }
+    .h-cards { grid-template-columns: 1fr; }
+    .h-card { min-height: 0; }
+    .h-constr, .h-conex-cab { grid-template-columns: 1fr; gap: 32px; }
+    .h-conex-foto { justify-self: start; }
+    .h-passos { grid-template-columns: 1fr; gap: 28px; }
+    .h-passos::before { left: 27px; right: auto; top: 28px; bottom: 28px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--azul-borda) 0 8px, transparent 8px 14px); }
+    .h-passos li { display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; }
+    .h-passo-n { grid-row: span 2; margin: 0; }
+  }
+  @media (max-width: 560px) {
+    .h-spec { padding: 18px 16px; }
+    .h-tiles { grid-template-columns: 1fr; }
+    .h-hero .botoes .btn { width: 100%; }
+  }
 </style>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>(".rev");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entradas) => entradas.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); }
+      }),
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    );
+    els.forEach((el) => io.observe(el));
+  } else {
+    els.forEach((el) => el.classList.add("visivel"));
+  }
+</script>
