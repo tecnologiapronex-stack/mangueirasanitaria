@@ -1,4 +1,5 @@
 ---
+import Logo from "./Logo.astro";
 import { CONTATO, EMPRESA, FAMILIAS, LINHAS, SITE, whatsappUrl, WHATSAPP_SAUDACAO } from "../data/site";
 const ano = new Date().getFullYear();
 const temCookies = Boolean(import.meta.env.PUBLIC_GTM_ID);
@@ -7,7 +8,7 @@ const temCookies = Boolean(import.meta.env.PUBLIC_GTM_ID);
   <div class="wrap">
     <div class="rod-topo">
       <div class="rod-marca">
-        <p class="rod-nome"><img src="/favicon.svg" alt="" width="32" height="32" loading="lazy" /> Mangueiras Sanitárias</p>
+        <a href="/" class="rod-logo" aria-label="mangueirasanitaria.com.br, página inicial"><Logo variante="claro" tamanho="lg" /></a>
         <p>Mangueiras Sanitárias faz parte do Grupo Pronex.</p>
         <address>
           <a href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem="rodape">{CONTATO.telefone}</a><br />
@@ -59,8 +60,8 @@ const temCookies = Boolean(import.meta.env.PUBLIC_GTM_ID);
   .link-cookies { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
   .rod-topo { display: grid; gap: 40px; grid-template-columns: minmax(260px, 1fr) 2fr; }
   .rod-marca { display: flex; flex-direction: column; gap: 14px; }
-  .rod-nome { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 600; font-size: 18px; }
-  .rod-nome img { width: 32px; height: 32px; }
+  .rod-logo { align-self: flex-start; }
+  .rod-logo:hover { text-decoration: none; }
   address { font-style: normal; line-height: 1.9; }
   .rod-cols { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .rod-cols h2 { font: 500 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #9cc3ee; margin-bottom: 14px; }

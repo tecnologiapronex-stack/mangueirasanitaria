@@ -1,0 +1,37 @@
+---
+/**
+ * Logotipo mangueirasanitaria.com.br: símbolo (imagem) + nome em texto.
+ * O nome é HTML (não imagem) para ficar nítido em qualquer tamanho e trocar de cor no fundo escuro.
+ */
+import "@fontsource/montserrat/500.css";
+import "@fontsource/montserrat/700.css";
+interface Props { variante?: "escuro" | "claro"; tamanho?: "md" | "lg"; }
+const { variante = "escuro", tamanho = "md" } = Astro.props;
+---
+<span class:list={["logo", `logo-${variante}`, `logo-${tamanho}`]}>
+  <img
+    class="logo-simbolo"
+    src="/img/logo/simbolo-160.webp"
+    srcset="/img/logo/simbolo-160.webp 160w, /img/logo/simbolo-320.webp 320w"
+    sizes="(max-width: 640px) 64px, 80px"
+    alt=""
+    width="160"
+    height="90"
+  />
+  <span class="logo-nome"><strong>mangueirasanitaria</strong><span>.com.br</span></span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; line-height: 1; }
+  .logo-simbolo { height: 40px; width: auto; flex: none; }
+  .logo-nome { font-family: "Montserrat", var(--sans); font-size: 19px; letter-spacing: -0.02em; white-space: nowrap; color: #2f353b; }
+  .logo-nome strong { font-weight: 700; }
+  .logo-nome span { font-weight: 500; }
+  .logo-claro .logo-nome { color: #ffffff; }
+  .logo-claro .logo-nome span { color: #c9d9ee; }
+  .logo-lg .logo-simbolo { height: 52px; }
+  .logo-lg .logo-nome { font-size: 22px; }
+  @media (max-width: 420px) {
+    .logo-simbolo, .logo-lg .logo-simbolo { height: 32px; }
+    .logo-nome, .logo-lg .logo-nome { font-size: 15.5px; }
+  }
+</style>

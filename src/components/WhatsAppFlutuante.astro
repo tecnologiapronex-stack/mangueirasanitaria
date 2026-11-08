@@ -10,9 +10,9 @@ import Icone from "./Icone.astro";
 const CONFIG = {
   telefone: CONTATO.whatsappDigitos, // DDI + DDD + número, só dígitos
   mensagem: WHATSAPP_SAUDACAO,
-  empresa: "Mangueiras Sanitárias",
+  empresa: "mangueirasanitaria.com.br",
   subtitulo: "Atendimento técnico",
-  logo: "/favicon.svg", // "" = sem logo
+  logo: "/img/logo/simbolo-160.webp", // "" = sem logo
   corLogoFundo: "#FFFFFF",
   horario: "", // ex.: "Seg–Sex 8h–17h". Vazio = não mostra (horário ainda não confirmado)
   textoPopup:
@@ -40,7 +40,7 @@ const autoAbrir = !CONFIG.semAberturaAutomatica.includes(Astro.url.pathname.repl
     <div class="waw-head">
       {CONFIG.logo && (
         <span class="waw-logo" style={`background:${CONFIG.corLogoFundo}`}>
-          <img src={CONFIG.logo} alt="" width="460" height="109" />
+          <img src={CONFIG.logo} alt="" width="160" height="90" />
         </span>
       )}
       <div>
