@@ -64,7 +64,7 @@ table { border-collapse: collapse; width: 100%; }
 .pilha-lg { display: flex; flex-direction: column; gap: 28px; }
 .cab-secao { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
 .cab-secao p { font-size: 18px; color: var(--texto); }
-.sobre { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-2); }
+.sobre { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--azul); }
 .lead { font-size: 19px; color: var(--texto); max-width: 720px; }
 .muted { color: var(--texto-2); }
 .pequeno { font-size: 14px; }

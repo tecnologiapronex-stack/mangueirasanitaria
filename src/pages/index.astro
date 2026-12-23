@@ -4,7 +4,7 @@ import Icone from "../components/Icone.astro";
 import Faq from "../components/Faq.astro";
 import FaixaContato from "../components/FaixaContato.astro";
 import CorteMangueira from "../components/CorteMangueira.astro";
-import { FAMILIAS, CONSTRUCAO, CONTATO, whatsappUrl, WHATSAPP_SAUDACAO } from "../data/site";
+import { FAMILIAS, CONSTRUCAO, CONTATO, whatsappUrl, saudacaoPara } from "../data/site";
 import { faqLd } from "../scripts/ld";
 
 const specs = [
@@ -58,15 +58,13 @@ const faq = [
 >
   <!-- ABERTURA -->
   <section class="h-hero">
-    <div class="h-grade" aria-hidden="true"></div>
     <div class="wrap h-hero-in">
       <div class="h-hero-txt rev">
-        <span class="h-pilula"><span class="h-ponto"></span> FlexMilk · FlexFood · FlexPharma</span>
-        <h1>Mangueiras sanitárias, <span class="h-destaque">especificadas</span> para o seu processo.</h1>
-        <p class="h-lead">Linhas atóxicas para laticínios, alimentos, bebidas, farma e cosméticos, montadas sob medida com a conexão do seu equipamento.</p>
+        <h1>Mangueira sanitária montada com a conexão do seu equipamento</h1>
+        <p class="h-lead">FlexMilk, FlexFood e FlexPharma, de 3/4" a 3". Cortamos na medida e montamos as duas pontas no padrão que você usa: Tri-Clamp, SMS, DIN, RJT, BSP, NPT ou Camlock.</p>
         <div class="botoes">
-          <a class="btn btn-lg h-btn-pri" href="/orcamento">Solicitar orçamento <Icone nome="seta" /></a>
-          <a class="btn btn-lg h-btn-sec" href={whatsappUrl(WHATSAPP_SAUDACAO)} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="home_hero"><Icone nome="wa" /> Falar com um especialista</a>
+          <a class="btn btn-lg h-btn-pri" href="/orcamento">Montar meu pedido <Icone nome="seta" /></a>
+          <a class="btn btn-lg h-btn-sec" href={whatsappUrl("Olá! Quero mandar a foto de uma conexão para identificar o padrão e pedir uma mangueira.")} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="home_hero"><Icone nome="wa" /> Mandar foto da conexão</a>
         </div>
       </div>
       <div class="h-hero-fig rev rev-2">
@@ -91,14 +89,13 @@ const faq = [
     <div class="wrap pilha-lg">
       <div class="h-cab rev">
         <span class="sobre">Escolha pelo seu processo</span>
-        <h2 id="t-linhas">Uma construção. Três ambientes de aplicação.</h2>
-        <p>As três linhas têm a mesma construção e a mesma ficha técnica. Cada uma é dedicada a um ambiente, para você encontrar informação e atendimento voltados ao seu processo.</p>
+        <h2 id="t-linhas">A mesma mangueira, com atendimento separado para laticínio, alimentos e farma.</h2>
+        <p>FlexMilk, FlexFood e FlexPharma têm a mesma construção e a mesma ficha técnica. O que muda é o processo de cada setor, e é por ele que você encontra as aplicações e as perguntas certas.</p>
       </div>
       <div class="h-cards">
         {linhas.map((l, i) => (
           <a class={`h-card rev rev-${i + 1}`} href={`/${l.slug}`} data-evento="view_line" data-linha={l.slug} data-origem="home">
             <div class="h-card-topo">
-              <span class="h-card-n">{l.n}</span>
               <span class="h-card-seg">{l.segmento}</span>
             </div>
             <h3>{l.nome}</h3>
@@ -167,8 +164,7 @@ const faq = [
   <section class="secao" aria-labelledby="t-pedir">
     <div class="wrap pilha-lg">
       <div class="h-cab rev">
-        <span class="sobre">Como pedir</span>
-        <h2 id="t-pedir">Do pedido à proposta, sem complicação.</h2>
+        <h2 id="t-pedir">Como pedir: três passos, e a proposta chega pelo WhatsApp ou e-mail.</h2>
       </div>
       <ol class="h-passos">
         {passos.map((p, i) => (
@@ -184,11 +180,11 @@ const faq = [
         <ul class="h-chips">
           <li>Fluido e concentração</li><li>Temperatura de operação e de limpeza</li><li>Pressão ou vácuo</li><li>Bitola</li><li>Comprimento</li><li>Conexões A e B</li><li>Método de limpeza</li>
         </ul>
-        <p class="pequeno muted">Se não souber algum dado, a nossa equipe ajuda a levantar.</p>
+        <p class="pequeno muted">Se não souber algum dado, deixe em branco. A gente ajuda a levantar.</p>
       </div>
       <div class="botoes rev">
         <a class="btn btn-pri btn-lg" href="/orcamento">Começar o pedido <Icone nome="seta" /></a>
-        <a class="btn btn-sec btn-lg" href={whatsappUrl(WHATSAPP_SAUDACAO)} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="home_pedir"><Icone nome="wa" /> Tirar dúvidas no WhatsApp</a>
+        <a class="btn btn-sec btn-lg" href={whatsappUrl(saudacaoPara("/"))} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="home_pedir"><Icone nome="wa" /> Tirar dúvidas no WhatsApp</a>
       </div>
     </div>
   </section>
@@ -218,21 +214,9 @@ const faq = [
       linear-gradient(180deg, #0b2f5b 0%, #071f3f 100%);
     padding-bottom: 56px;
   }
-  .h-grade {
-    position: absolute; inset: 0; pointer-events: none;
-    background-image:
-      linear-gradient(rgba(156, 195, 238, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(156, 195, 238, 0.07) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 75%);
-  }
   .h-hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 40px; align-items: center; padding-top: 80px; padding-bottom: 48px; }
   .h-hero-txt { display: flex; flex-direction: column; gap: 26px; }
-  .h-pilula { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(156, 195, 238, 0.35); background: rgba(255, 255, 255, 0.06); font: 500 13px/1 var(--mono); letter-spacing: 0.06em; color: #cfe0f5; }
-  .h-ponto { width: 8px; height: 8px; border-radius: 50%; background: #4fb3ff; box-shadow: 0 0 0 4px rgba(79, 179, 255, 0.2); }
   .h-hero h1 { color: #fff; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.03em; }
-  .h-destaque { background: linear-gradient(90deg, #7cc4ff, #3d9bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .h-lead { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; color: #c9d9ee; max-width: 560px; }
   .h-btn-pri { background: #fff; color: var(--azul-faixa); }
   .h-btn-pri:hover { background: var(--azul-claro); color: var(--azul-faixa); }
@@ -266,7 +250,6 @@ const faq = [
   .h-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(11, 47, 91, 0.12); border-color: var(--azul-borda); color: var(--tinta); }
   .h-card:hover::before { transform: scaleX(1); }
   .h-card-topo { display: flex; justify-content: space-between; align-items: center; }
-  .h-card-n { font: 500 13px/1 var(--mono); color: var(--texto-2); }
   .h-card-seg { font: 500 12.5px/1 var(--mono); padding: 7px 10px; border-radius: 999px; background: var(--azul-claro); color: var(--azul-escuro); }
   .h-card h3 { font-size: 34px; letter-spacing: -0.03em; color: var(--azul-faixa); margin-top: 18px; }
   .h-card p { color: var(--texto); font-size: 16px; }

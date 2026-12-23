@@ -41,7 +41,33 @@ export function whatsappUrl(texto: string) {
 /** Google Tag Manager da conta do site (medição com consentimento). */
 export const GTM_ID = "GTM-W5DNVQWM";
 
-export const WHATSAPP_SAUDACAO = "Olá! Vim do site Mangueiras Sanitárias e gostaria de ajuda.";
+export const WHATSAPP_SAUDACAO = "Olá! Vim do site mangueirasanitaria.com.br e tenho uma dúvida.";
+
+/** Nome das páginas na mensagem do WhatsApp, para o atendente saber de onde o cliente veio. */
+const NOME_PAGINA: Record<string, string> = {
+  "/mangueiras-sanitarias": "das mangueiras sanitárias",
+  "/flexmilk": "da FlexMilk",
+  "/flexfood": "da FlexFood",
+  "/flexpharma": "da FlexPharma",
+  "/conexoes": "de conexões",
+  "/aplicacoes": "de aplicações",
+  "/materiais-tecnicos": "de materiais técnicos",
+  "/orcamento": "de orçamento",
+  "/sobre": "Sobre",
+  "/onde-atendemos": "Onde atendemos",
+};
+
+/** Mensagem inicial do WhatsApp conforme a página (ex.: "Estou na página da FlexMilk..."). */
+export function saudacaoPara(pathname: string) {
+  const p = pathname.replace(/\.html$/, "").replace(/\/$/, "").replace(/\/index$/, "") || "/";
+  const conexao = p.match(/^\/conexoes\/([a-z-]+)$/);
+  const nome = conexao
+    ? `da conexão ${FAMILIAS.find((f) => f.slug === conexao[1])?.nome ?? conexao[1]}`
+    : p.startsWith("/onde-atendemos")
+      ? NOME_PAGINA["/onde-atendemos"]
+      : NOME_PAGINA[p];
+  return nome ? `Olá! Estou na página ${nome} do site mangueirasanitaria.com.br e tenho uma dúvida.` : WHATSAPP_SAUDACAO;
+}
 
 /**
  * Downloads das fichas. Ficam desligados até a Pronex reeditar os PDFs com os

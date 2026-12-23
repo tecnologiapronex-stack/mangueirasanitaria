@@ -1,9 +1,9 @@
 ---
-import { CONTATO, whatsappUrl, WHATSAPP_SAUDACAO } from "../data/site";
+import { CONTATO, whatsappUrl, saudacaoPara } from "../data/site";
 import Icone from "./Icone.astro";
 ---
 <nav class="barra" aria-label="Contato rápido">
-  <a href={whatsappUrl(WHATSAPP_SAUDACAO)} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="barra_movel"><Icone nome="wa" /><span>WhatsApp</span></a>
+  <a href={whatsappUrl(saudacaoPara(Astro.url.pathname))} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="barra_movel"><Icone nome="wa" /><span>WhatsApp</span></a>
   <a href="/orcamento" class="barra-pri"><Icone nome="doc" /><span>Orçamento</span></a>
 </nav>
 <style>

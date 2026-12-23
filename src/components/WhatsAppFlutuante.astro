@@ -4,19 +4,19 @@
  * Versão Astro (sem React) do componente WhatsAppFloat enviado pela Pronex.
  * Para mudar textos e comportamento, edite só o objeto CONFIG.
  */
-import { CONTATO, WHATSAPP_SAUDACAO, whatsappUrl } from "../data/site";
+import { CONTATO, saudacaoPara, whatsappUrl } from "../data/site";
 import Icone from "./Icone.astro";
 
 const CONFIG = {
   telefone: CONTATO.whatsappDigitos, // DDI + DDD + número, só dígitos
-  mensagem: WHATSAPP_SAUDACAO,
+  mensagem: saudacaoPara(Astro.url.pathname),
   empresa: "mangueirasanitaria.com.br",
   subtitulo: "Atendimento técnico",
   logo: "/img/logo/simbolo-160.webp", // "" = sem logo
   corLogoFundo: "#FFFFFF",
   horario: "", // ex.: "Seg–Sex 8h–17h". Vazio = não mostra (horário ainda não confirmado)
   textoPopup:
-    "Olá! Precisa de ajuda para escolher a mangueira, a bitola ou a conexão certa? Fale com a nossa equipe técnica pelo WhatsApp.",
+    "Olá! Precisa de ajuda para escolher a mangueira, a bitola ou a conexão certa? Chama a gente no WhatsApp.",
   textoBotao: "Conversar no WhatsApp",
   segundosParaAbrir: 25, // abre após X segundos...
   porcentagemRolagem: 45, // ...ou ao rolar X% da página (o que vier primeiro)

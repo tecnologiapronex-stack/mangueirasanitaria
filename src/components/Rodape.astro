@@ -1,6 +1,6 @@
 ---
 import Logo from "./Logo.astro";
-import { CONTATO, EMPRESA, FAMILIAS, LINHAS, SITE, whatsappUrl, WHATSAPP_SAUDACAO } from "../data/site";
+import { CONTATO, EMPRESA, FAMILIAS, LINHAS, SITE, whatsappUrl, saudacaoPara } from "../data/site";
 const ano = new Date().getFullYear();
 const temCookies = Boolean(import.meta.env.PUBLIC_GTM_ID);
 ---
@@ -13,7 +13,7 @@ const temCookies = Boolean(import.meta.env.PUBLIC_GTM_ID);
         <address>
           <a href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem="rodape">{CONTATO.telefone}</a><br />
           <a href={`mailto:${CONTATO.email}`} data-evento="contact_click" data-canal="email" data-origem="rodape">{CONTATO.email}</a><br />
-          <a href={whatsappUrl(WHATSAPP_SAUDACAO)} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="rodape">WhatsApp {CONTATO.whatsapp}</a>
+          <a href={whatsappUrl(saudacaoPara(Astro.url.pathname))} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="rodape">WhatsApp {CONTATO.whatsapp}</a>
         </address>
       </div>
       <nav class="rod-cols" aria-label="Rodapé">
