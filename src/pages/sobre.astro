@@ -6,8 +6,8 @@ import { CONTATO, whatsappUrl, WHATSAPP_SAUDACAO } from "../data/site";
 const crumbs = [{ label: "Sobre" }];
 ---
 <Base
-  title="Quem somos | Mangueiras Sanitárias"
-  description="Mangueiras Sanitárias é o canal especializado em mangueiras sanitárias FlexMilk, FlexFood e FlexPharma e conexões ConeX, com informação técnica e atendimento consultivo."
+  title="Sobre a Mangueiras Sanitárias | Atendimento técnico Pronex"
+  description="Canal especializado em mangueiras sanitárias FlexMilk, FlexFood e FlexPharma e conexões ConeX, com atendimento técnico consultivo."
   migalhas={crumbs}
 >
   <section class="hero">
@@ -40,7 +40,6 @@ const crumbs = [{ label: "Sobre" }];
       <div class="cartao">
         <h2 style="font-size:22px">Fale com a gente</h2>
         <p style="color:var(--texto);font-size:16px">
-          <a href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem="sobre">{CONTATO.telefone}</a><br />
           <a href={`mailto:${CONTATO.email}`} data-evento="contact_click" data-canal="email" data-origem="sobre">{CONTATO.email}</a><br />
           <a href={whatsappUrl(WHATSAPP_SAUDACAO)} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="sobre">WhatsApp {CONTATO.whatsapp}</a>
         </p>
@@ -48,5 +47,5 @@ const crumbs = [{ label: "Sobre" }];
     </div>
   </section>
 
-  <FaixaContato titulo="Fale com a equipe técnica" texto="Conte o que você precisa e receba uma proposta." origem="sobre" />
+  <FaixaContato titulo="Fale com a equipe técnica" texto="Conte o que você precisa e receba uma proposta." origem="sobre" semDuvidas />
 </Base>

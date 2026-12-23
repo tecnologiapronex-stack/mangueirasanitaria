@@ -3,7 +3,6 @@ import { CONTATO, whatsappUrl, WHATSAPP_SAUDACAO } from "../data/site";
 import Icone from "./Icone.astro";
 ---
 <nav class="barra" aria-label="Contato rápido">
-  <a href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem="barra_movel"><Icone nome="tel" /><span>Ligar</span></a>
   <a href={whatsappUrl(WHATSAPP_SAUDACAO)} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="barra_movel"><Icone nome="wa" /><span>WhatsApp</span></a>
   <a href="/orcamento" class="barra-pri"><Icone nome="doc" /><span>Orçamento</span></a>
 </nav>

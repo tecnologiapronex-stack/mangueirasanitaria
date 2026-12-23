@@ -1,0 +1,17 @@
+---
+import Icone from "./Icone.astro";
+interface Props { titulo: string; texto: string; wa: string; origem: string; }
+const { titulo, texto, wa, origem } = Astro.props;
+---
+<section class="faixa" aria-labelledby="faixa-titulo">
+  <div class="wrap faixa-in">
+    <div>
+      <h2 id="faixa-titulo">{titulo}</h2>
+      <p>{texto}</p>
+    </div>
+    <div class="botoes">
+      <a class="btn btn-wa btn-lg" href={wa} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem={origem}><Icone nome="wa" /> Pedir proposta no WhatsApp</a>
+      <a class="btn btn-contorno-claro btn-lg" href="/orcamento" data-evento="contact_click" data-canal="formulario" data-origem={origem}>Montar meu pedido</a>
+    </div>
+  </div>
+</section>

@@ -1,4 +1,10 @@
 ---
+const IMG: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  "tri-clamp": { src: "/img/abracadeira-borboleta.webp", alt: "Abraçadeira Tri-Clamp em aço inox", width: 480, height: 390 },
+  camlock: { src: "/img/mangueira-camlock.webp", alt: "Mangueira sanitária Pronex com terminal Camlock", width: 480, height: 596 },
+  din: { src: "/img/mangueira-din.webp", alt: "Mangueiras sanitárias Pronex com união roscada em aço inox", width: 462, height: 544 },
+  padrao: { src: "/img/terminais.webp", alt: "Terminais sanitários em aço inox", width: 332, height: 317 },
+};
 import Base from "../../layouts/Base.astro";
 import Migalhas from "../../components/Migalhas.astro";
 import FaixaContato from "../../components/FaixaContato.astro";
@@ -26,7 +32,7 @@ const crumbs = [{ label: "Conexões", href: "/conexoes" }, { label: f.nome }];
           <a class="btn btn-pri btn-lg" href={orc}>Pedir mangueira com {f.nome} <Icone nome="seta" /></a>
         </div>
       </div>
-      <figure class="hero-fig"><div class="hero-img"><img src="/img/terminais.webp" alt="Terminais sanitários em aço inox" width="332" height="317" fetchpriority="high" /></div><figcaption class="pequeno muted" style="margin-top:8px">Imagem ilustrativa de terminais. A peça de cada padrão pode ter outro formato.</figcaption></figure>
+      <figure class="hero-fig"><div class="hero-img"><img {...(IMG[f.slug] ?? (f.slug === "sms" || f.slug === "rjt" ? IMG.din : IMG.padrao))} fetchpriority="high" /></div><figcaption class="pequeno muted" style="margin-top:8px">Imagem ilustrativa de terminais. A peça de cada padrão pode ter outro formato.</figcaption></figure>
     </div>
   </section>
 

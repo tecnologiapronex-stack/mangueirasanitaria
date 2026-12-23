@@ -1,13 +1,14 @@
 ---
 import { CONTATO, whatsappUrl, WHATSAPP_SAUDACAO } from "../data/site";
 import Icone from "./Icone.astro";
-interface Props { titulo?: string; texto?: string; orcamentoHref?: string; orcamentoLabel?: string; origem?: string; }
+interface Props { semDuvidas?: boolean; titulo?: string; texto?: string; orcamentoHref?: string; orcamentoLabel?: string; origem?: string; }
 const {
   titulo = "Precisa de orientação para especificar?",
   texto = "Descreva o seu processo e a nossa equipe técnica retorna com uma indicação para avaliação.",
   orcamentoHref = "/orcamento",
   orcamentoLabel = "Solicitar orçamento",
   origem = "faixa",
+  semDuvidas = false,
 } = Astro.props;
 ---
 <section class="faixa" aria-labelledby="faixa-titulo">
@@ -19,7 +20,7 @@ const {
     <div class="botoes">
       <a class="btn btn-claro btn-lg" href={orcamentoHref}>{orcamentoLabel} <Icone nome="seta" /></a>
       <a class="btn btn-wa btn-lg" href={whatsappUrl(WHATSAPP_SAUDACAO)} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem={origem}><Icone nome="wa" /> WhatsApp</a>
-      <a class="btn btn-contorno-claro btn-lg" href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem={origem}><Icone nome="tel" /> {CONTATO.telefone}</a>
+      {!semDuvidas && <a class="btn btn-contorno-claro btn-lg" href={whatsappUrl(WHATSAPP_SAUDACAO)} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem={origem}><Icone nome="wa" /> Tirar dúvidas no WhatsApp</a>}
     </div>
   </div>
 </section>

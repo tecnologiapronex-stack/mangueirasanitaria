@@ -1,0 +1,13 @@
+---
+import { EMPRESA, CONTATO } from "../data/site";
+---
+<div class="cartao">
+  <h3>Matriz Pronex</h3>
+  <address style="font-style:normal">
+    <p>{EMPRESA.endereco}<br />{EMPRESA.bairro} · {EMPRESA.cidade}, {EMPRESA.uf}<br />CEP {EMPRESA.cep}</p>
+    <p>
+      <a href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem="regiao">{CONTATO.telefone}</a><br />
+      <a href={`mailto:${CONTATO.email}`} data-evento="contact_click" data-canal="email" data-origem="regiao">{CONTATO.email}</a>
+    </p>
+  </address>
+</div>

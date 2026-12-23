@@ -2,13 +2,13 @@
 import Base from "../layouts/Base.astro";
 import Migalhas from "../components/Migalhas.astro";
 import Icone from "../components/Icone.astro";
-import { CONTATO, FAMILIAS, LINHAS, TABELA } from "../data/site";
+import { CONTATO, FAMILIAS, LINHAS, TABELA, whatsappUrl } from "../data/site";
 const crumbs = [{ label: "Orçamento" }];
 const pontas = [...FAMILIAS.map((f) => ({ v: f.slug, l: f.nome })), { v: "outra", l: "Outra / não sei" }, { v: "sem", l: "Sem conexão (ponta livre)" }];
 ---
 <Base
   title="Solicitar orçamento de mangueira sanitária | Mangueiras Sanitárias"
-  description="Monte o pedido de mangueira sanitária FlexMilk, FlexFood ou FlexPharma com conexões Tri-Clamp, SMS, DIN, RJT, BSP, NPT ou Camlock e envie pelo WhatsApp ou e-mail para a nossa equipe técnica."
+  description="Monte o pedido da sua mangueira sanitária FlexMilk, FlexFood ou FlexPharma, com a conexão que precisar, e envie pelo WhatsApp ou e-mail."
   migalhas={crumbs}
 >
   <section class="hero">
@@ -159,7 +159,7 @@ const pontas = [...FAMILIAS.map((f) => ({ v: f.slug, l: f.nome })), { v: "outra"
       <aside class="resumo" aria-labelledby="t-resumo">
         <h2 id="t-resumo">Resumo do pedido</h2>
         <dl class="resumo-lista"></dl>
-        <p class="pequeno muted">Prefere falar direto? <a href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem="orcamento">{CONTATO.telefone}</a></p>
+        <p class="pequeno muted">Ficou com dúvida? <a href={whatsappUrl("Olá vim do site Mangueiras Sanitárias, e estou com duvida para preencher o meu orçamento, poderia me ajudar?")} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="orcamento">Fale no WhatsApp</a></p>
       </aside>
     </div>
   </section>

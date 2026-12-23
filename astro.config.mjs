@@ -8,6 +8,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes("/404"),
+      // URLs sem .html (o .htaccess serve /pagina a partir de pagina.html)
+      serialize: (item) => ({ ...item, url: item.url.replace(/\.html$/, "").replace(/\/index$/, "/"), lastmod: new Date().toISOString().slice(0, 10) }),
     }),
   ],
 });

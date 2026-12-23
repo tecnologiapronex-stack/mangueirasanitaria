@@ -2,33 +2,36 @@
 /**
  * Imagem real da mangueira em corte, extraída do DataSheet oficial (jan/2025),
  * com as chamadas das camadas: capa azul, reforço têxtil, arame helicoidal e tubo atóxico.
- * A marca do fabricante na faixa branca foi retirada da imagem (regra de marca do site).
+ * Desde a versão publicada em 11/11/2026 usa a imagem com a marca Pronex (fabricante),
+ * por decisão do Grupo Pronex. Não trocar a imagem sem aprovação.
  */
 const chamadas = [
-  { t: "Capa azul", x: 24, lado: "cima" },
+  { t: "Tubo atóxico", x: 9, lado: "baixo" },
+  { t: "Arame helicoidal", x: 30, lado: "cima" },
   { t: "Reforço têxtil", x: 48, lado: "baixo" },
-  { t: "Arame helicoidal", x: 66, lado: "cima" },
-  { t: "Tubo atóxico", x: 90, lado: "baixo" },
+  { t: "Capa azul", x: 78, lado: "cima" },
 ];
 ---
 <figure class="corte">
-  <div class="corte-palco">
+  <div class="corte-palco" style="background:linear-gradient(135deg,#e6f0fb 0%,#9cc3ee 100%);border-radius:16px;padding:40px 18px">
     <img
-      src="/img/mangueira-corte-real-800.webp"
-      srcset="/img/mangueira-corte-real-800.webp 772w, /img/mangueira-corte-real-1200.webp 1158w"
+      src="/img/mangueira-pronex-marca-800.webp"
+      srcset="/img/mangueira-pronex-marca-800.webp 772w, /img/mangueira-pronex-marca-1200.webp 1158w"
       sizes="(max-width: 920px) 92vw, 560px"
       width="772"
-      height="214"
-      alt="Corte da mangueira sanitária: capa azul, reforço têxtil, arame helicoidal e tubo interno branco"
+      height="253"
+      alt="Mangueira sanitária Pronex em corte, com tubo atóxico branco, reforço têxtil marrom, arame helicoidal e capa azul"
       fetchpriority="high"
+      style="filter:none"
     />
     {chamadas.map((c) => (
       <span class:list={["cham", `cham-${c.lado}`]} style={`left:${c.x}%`} aria-hidden="true">
         <span class="cham-t">{c.t}</span>
       </span>
     ))}
+    <style is:inline>.corte-palco .cham-t{color:#0b2f5b!important;font-weight:600}.corte-palco .cham:before{background:#0b63ce!important}.corte-palco .cham:after{background:#0b63ce!important;box-shadow:0 0 0 3px #0b63ce33!important}</style>
   </div>
-  <figcaption>Mangueira em corte, conforme o DataSheet oficial.</figcaption>
+  <figcaption>Mangueira sanitária Pronex em corte. Imagem ilustrativa.</figcaption>
 </figure>
 
 <style>

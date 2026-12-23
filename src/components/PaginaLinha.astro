@@ -1,4 +1,9 @@
 ---
+const HERO: Record<string, Record<string, string | number>> = {
+  flexmilk: { src: "/img/mangueira-leite.webp", alt: "Mangueiras sanitárias Pronex FlexMilk de capa azul com terminal em aço inox", width: 520, height: 525 },
+  flexfood: { src: "/img/mangueira-din.webp", alt: "Mangueiras sanitárias Pronex FlexFood de capa azul com terminal em aço inox", width: 462, height: 544 },
+  flexpharma: { src: "/img/mangueira-u-pharma-520.webp", srcset: "/img/mangueira-u-pharma-520.webp 520w, /img/mangueira-u-pharma-1000.webp 1000w", sizes: "(max-width: 920px) 92vw, 520px", alt: "Mangueira sanitária Pronex FlexPharma de capa azul com terminais Tri-Clamp em aço inox", width: 520, height: 332 },
+};
 import Base from "../layouts/Base.astro";
 import Icone from "./Icone.astro";
 import Migalhas from "./Migalhas.astro";
@@ -37,7 +42,7 @@ const produtoLd = {
   description: p.description,
   brand: { "@type": "Brand", name: l.nome },
   manufacturer: { "@id": "https://mangueirasanitaria.com.br/#organizacao" },
-  image: `https://mangueirasanitaria.com.br/img/montagem-close.webp`,
+  image: `https://mangueirasanitaria.com.br/img/mangueira-u.webp`,
   variesBy: "https://schema.org/size",
 };
 ---
@@ -58,7 +63,7 @@ const produtoLd = {
         </div>
       </div>
       <figure class="hero-fig">
-        <div class="hero-img"><img src="/img/montagem-close.webp" alt={`Mangueira sanitária ${l.nome} de capa azul com terminal em aço inox`} width="238" height="232" fetchpriority="high" /></div>
+        <div class="hero-img"><img {...HERO[l.slug]} fetchpriority="high" /></div>
       </figure>
     </div>
   </section>
@@ -93,13 +98,14 @@ const produtoLd = {
     <div class="wrap duas">
       <div class="pilha">
         <h2 id="t-comp">Composição</h2>
-        <p>Tubo liso de borracha branca EPDM ou butílica, 100% atóxica · Reforço em camadas têxteis de alta resistência com arame helicoidal embutido · Capa de borracha sintética azul · Marcação em letras brancas.</p>
+        <p>Tubo liso de borracha branca EPDM ou butílica, 100% atóxica · Camada de borracha com reforço de malha têxtil de alta resistência e arame helicoidal embutido · Capa de borracha sintética azul · Marcação em letras brancas.</p>
         <p class="aviso">{CONFORMIDADE}</p>
-        <div class="foto"><img src="/img/mangueira-camadas.webp" alt="Corte da mangueira mostrando tubo interno branco, reforço e capa azul" width="278" height="111" loading="lazy" /></div>
+        <div class="foto"><img src="/img/mangueira-composicao-800.webp" srcset="/img/mangueira-composicao-800.webp 800w, /img/mangueira-composicao-1200.webp 1200w" sizes="(max-width: 920px) 92vw, 520px" alt="Corte da mangueira sanitária Pronex: capa azul com marca Pronex, reforço têxtil marrom, arame helicoidal e tubo atóxico branco" width="800" height="249" loading="lazy" style="width:100%;height:auto;display:block" /></div>
       </div>
       <div class="pilha">
         <h2>Fornecimento</h2>
         <p>Mangotes sob medida: cortamos a mangueira no comprimento informado e monta as conexões escolhidas para cada extremidade.</p>
+        <p style="margin-top:8px">Atendemos indústrias em todos os estados. <a href="/onde-atendemos">Veja onde atendemos</a>.</p>
         <h3 style="margin-top:12px">Conexões disponíveis para a {l.nome}</h3>
         <p>{p.conexoesTexto}</p>
         <div class="chips">{FAMILIAS.map((f) => <a href={`/conexoes/${f.slug}`}>{f.nome}</a>)}</div>

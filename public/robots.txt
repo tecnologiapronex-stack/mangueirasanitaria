@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mangueirasanitaria.com.br/sitemap-index.xml
+Sitemap: https://mangueirasanitaria.com.br/sitemap-index-new.xml

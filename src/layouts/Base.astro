@@ -18,7 +18,7 @@ interface Props {
   migalhas?: { label: string; href?: string }[];
 }
 const { title, description, noindex = false, jsonld = [], ogImage = "/img/og-padrao.jpg", migalhas } = Astro.props;
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/(.)\/$/, "$1") || "/";
 const canonical = new URL(path, SITE.url).href.replace(/\/$/, path === "/" ? "/" : "");
 
 const organizacao = {
@@ -80,6 +80,7 @@ const ld = [organizacao, ...(migalhasLd ? [migalhasLd] : []), ...jsonld];
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   </head>
   <body>
+    <BannerCookies />
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <Cabecalho />
     <main id="conteudo">
@@ -88,7 +89,6 @@ const ld = [organizacao, ...(migalhasLd ? [migalhasLd] : []), ...jsonld];
     <Rodape />
     <BarraMovel />
     <WhatsAppFlutuante />
-    <BannerCookies />
     <script>
       // Eventos de contato e download (plano de medição da etapa 2)
       document.addEventListener("click", (e) => {

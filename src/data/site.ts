@@ -14,9 +14,9 @@ export const SITE = {
 };
 
 export const EMPRESA = {
-  razaoSocial: "PRONEX Importação e Exportação de Equipamentos Industriais Ltda",
+  razaoSocial: "Pronex Equipamentos Industriais LTDA",
   cnpj: "37.367.280/0001-80",
-  endereco: "Rua Azevedo Soares, 1040, cj. 95",
+  endereco: "Rua Azevedo Soares, 1040, cj. 63",
   bairro: "Vila Gomes Cardim",
   cidade: "São Paulo",
   uf: "SP",
@@ -37,6 +37,9 @@ export const CONTATO = {
 export function whatsappUrl(texto: string) {
   return `https://wa.me/${CONTATO.whatsappDigitos}?text=${encodeURIComponent(texto)}`;
 }
+
+/** Google Tag Manager da conta do site (medição com consentimento). */
+export const GTM_ID = "GTM-W5DNVQWM";
 
 export const WHATSAPP_SAUDACAO = "Olá! Vim do site Mangueiras Sanitárias e gostaria de ajuda.";
 
@@ -68,9 +71,8 @@ export const DOCUMENTOS = [
 
 export const CONSTRUCAO = [
   { item: "Tubo interno", texto: "Borracha branca EPDM ou butílica, lisa e 100% atóxica, para não transferir sabor ou odor ao produto e dificultar a aderência de resíduos." },
-  { item: "Reforço", texto: "Camadas têxteis de alta resistência com arame helicoidal embutido, que mantêm a mangueira aberta na sucção." },
-  { item: "Capa externa", texto: "Borracha sintética azul, resistente à abrasão, a intempéries, ao ozônio e a resíduos oleosos." },
-  { item: "Marcação", texto: "Identificação em letras brancas ao longo da capa." },
+  { item: "Camada de borracha", texto: "Camada intermediária de borracha, com reforço de malha têxtil de alta resistência e arame helicoidal embutido, que mantêm a mangueira aberta na sucção." },
+  { item: "Capa externa", texto: "Borracha sintética azul, resistente à abrasão, a intempéries, ao ozônio e a resíduos oleosos, com marcação em letras brancas ao longo da capa." },
 ];
 
 export const CONDICOES = {

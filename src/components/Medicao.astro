@@ -1,23 +1,9 @@
 ---
 /**
- * Medição com consentimento (LGPD).
- * - Sem PUBLIC_GTM_ID: nenhum script de terceiros é carregado e o banner não aparece.
- * - Com PUBLIC_GTM_ID: Consent Mode v2 começa negado; o GTM só mede depois do "Aceitar".
+ * Medição com consentimento (LGPD), igual à versão publicada em 11/11/2026.
+ * Consent Mode v2 começa negado; só vira "granted" depois do "Aceitar" no banner.
  */
-const GTM_ID = import.meta.env.PUBLIC_GTM_ID || "";
+import { GTM_ID } from "../data/site";
 ---
-{GTM_ID && (
-  <script is:inline define:vars={{ GTM_ID }}>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){ dataLayer.push(arguments); }
-    window.gtag = gtag;
-    var escolha = null;
-    try { escolha = localStorage.getItem("consentimento-cookies"); } catch (e) {}
-    gtag("consent", "default", {
-      ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
-      analytics_storage: escolha === "aceito" ? "granted" : "denied",
-      wait_for_update: 500
-    });
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',GTM_ID);
-  </script>
-)}
+<script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});try{if(localStorage.getItem('consentimento-cookies')==='aceito')gtag('consent','update',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'})}catch(e){}</script>
+<script is:inline define:vars={{ GTM_ID }}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',GTM_ID);</script>

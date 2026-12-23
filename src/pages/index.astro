@@ -32,6 +32,11 @@ const linhas = [
   },
 ];
 
+const ESTADOS_HOME = [
+  ["sao-paulo", "São Paulo"], ["minas-gerais", "Minas Gerais"], ["parana", "Paraná"], ["rio-grande-do-sul", "Rio Grande do Sul"],
+  ["santa-catarina", "Santa Catarina"], ["goias", "Goiás"], ["rio-de-janeiro", "Rio de Janeiro"], ["bahia", "Bahia"],
+];
+
 const passos = [
   { t: "Monte o pedido", d: "Linha, bitola, comprimento e as duas pontas, em quatro etapas rápidas." },
   { t: "Envie em um toque", d: "O pedido abre pronto no WhatsApp ou no seu e-mail. Fotos da conexão atual ajudam." },
@@ -112,10 +117,10 @@ const faq = [
     <div class="wrap h-constr">
       <div class="pilha rev">
         <span class="sobre">Construção</span>
-        <h2 id="t-constr">Quatro camadas, cada uma com uma função.</h2>
-        <p class="lead">O tubo interno liso e atóxico protege o produto. O reforço e o arame mantêm a mangueira aberta na sucção. A capa aguenta o dia a dia do piso de fábrica.</p>
+        <h2 id="t-constr">Três camadas, cada uma com uma função.</h2>
+        <p class="lead">O tubo interno liso e atóxico protege o produto. A camada de borracha, reforçada com malha têxtil e arame helicoidal, mantém a mangueira aberta na sucção. A capa externa aguenta o dia a dia do piso de fábrica.</p>
         <div class="h-foto-corte">
-          <img src="/img/mangueira-corte-real-800.webp" alt="Corte real da mangueira: capa azul, reforço têxtil, arame e tubo interno branco" width="772" height="214" loading="lazy" />
+          <img src="/img/mangueira-composicao-800.webp" srcset="/img/mangueira-composicao-800.webp 800w, /img/mangueira-composicao-1200.webp 1200w" sizes="(max-width: 920px) 92vw, 560px" alt="Corte da mangueira sanitária Pronex: capa azul com marca Pronex, reforço têxtil marrom, arame helicoidal e tubo atóxico branco" width="800" height="249" loading="lazy" />
         </div>
       </div>
       <ol class="h-camadas rev rev-2">
@@ -138,7 +143,7 @@ const faq = [
           <h2 id="t-conex">A ponta certa para o seu equipamento.</h2>
           <p>Kits com espigão em aço inox 316 na parte em contato com o produto e capa em inox 304, montados na mangueira na medida pedida. Cada ponta pode ter um padrão diferente.</p>
         </div>
-        <figure class="h-conex-foto rev rev-2"><img src="/img/terminais.webp" alt="Terminais sanitários em aço inox" width="332" height="317" loading="lazy" /></figure>
+        <figure class="h-conex-foto rev rev-2"><img src="/img/kit-conex.webp" alt="Kit de conexão ConeX: Tri-Clamp, Camlock e união roscada" width="480" height="468" loading="lazy" /></figure>
       </div>
       <div class="h-tiles">
         {FAMILIAS.map((f, i) => (
@@ -183,13 +188,24 @@ const faq = [
       </div>
       <div class="botoes rev">
         <a class="btn btn-pri btn-lg" href="/orcamento">Começar o pedido <Icone nome="seta" /></a>
-        <a class="btn btn-sec btn-lg" href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem="home_pedir"><Icone nome="tel" /> {CONTATO.telefone}</a>
+        <a class="btn btn-sec btn-lg" href={whatsappUrl(WHATSAPP_SAUDACAO)} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="home_pedir"><Icone nome="wa" /> Tirar dúvidas no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-brasil">
+    <div class="wrap pilha">
+      <h2 id="t-brasil">Atendemos indústrias em todo o Brasil</h2>
+      <p class="lead">Matriz em São Paulo e envio para todos os estados. Veja o atendimento da sua região e peça proposta em até 1 hora útil.</p>
+      <div>
+        {ESTADOS_HOME.map(([slug, nome]) => <a href={`/onde-atendemos/${slug}`} style="display:inline-block;padding:8px 14px;border:1px solid #9cc3ee;background:#e6f0fb;border-radius:999px;color:#0b2f5b;font-weight:600;text-decoration:none;margin:0 8px 8px 0">{nome}</a>)}
+        <a href="/onde-atendemos" style="display:inline-block;padding:8px 14px;border-radius:999px;background:#0063c4;color:#fff;font-weight:600;text-decoration:none;margin:0 8px 8px 0">Ver todos os estados e capitais →</a>
       </div>
     </div>
   </section>
 
   <Faq itens={faq} />
-  <FaixaContato origem="home" />
+  <FaixaContato origem="home" semDuvidas />
 </Base>
 
 <style>

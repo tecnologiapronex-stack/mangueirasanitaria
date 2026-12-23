@@ -25,11 +25,9 @@ const ativo = (href: string) => atual === href || (href !== "/" && atual.startsW
       </ul>
       <div class="nav-acoes-movel">
         <a class="btn btn-pri" href="/orcamento">Solicitar orçamento</a>
-        <a class="btn btn-sec" href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem="menu">{CONTATO.telefone}</a>
       </div>
     </nav>
     <div class="cab-acoes">
-      <a class="cab-tel" href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem="cabecalho">{CONTATO.telefone}</a>
       <a class="btn btn-pri" href="/orcamento">Solicitar orçamento</a>
     </div>
     <button class="menu-btn" type="button" aria-controls="menu-principal" aria-expanded="false">
