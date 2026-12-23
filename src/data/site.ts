@@ -34,6 +34,17 @@ export const CONTATO = {
   whatsappDigitos: "5511966228002",
 };
 
+/** Redes sociais do Grupo Pronex, usadas no rodapé (confirmadas pelo usuário em 23/12/2026). */
+export const REDES = [
+  { nome: "Facebook", url: "https://www.facebook.com/Pronex-do-Brasil-1519789108249457/" },
+  { nome: "Instagram", url: "https://www.instagram.com/pronexdobrasil/" },
+  { nome: "YouTube", url: "https://www.youtube.com/channel/UCPzhRcB5QFwartjF5TX1g8A" },
+  { nome: "LinkedIn", url: "https://www.linkedin.com/company/pronexdobrasil/" },
+] as const;
+
+/** Endereço no Google Maps (ficha do Grupo Pronex). */
+export const MAPS_URL = "https://www.google.com/maps?ll=-23.549205,-46.566597&z=10&t=m&hl=pt-BR&gl=BR&mapclient=embed&cid=7528277624195999851";
+
 export function whatsappUrl(texto: string) {
   return `https://wa.me/${CONTATO.whatsappDigitos}?text=${encodeURIComponent(texto)}`;
 }

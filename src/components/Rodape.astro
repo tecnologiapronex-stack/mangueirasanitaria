@@ -1,73 +1,155 @@
 ---
+/**
+ * Rodapé no modelo aprovado em 23/12/2026 (ideia do rodapé de pronex.com.br, nas cores deste site):
+ * apresentação e redes à esquerda, faixa azul-marinho com curva, colunas de links e cartão de contato com mapa.
+ * O mapa é uma ilustração fixa que abre o Google Maps: não carrega nada do Google antes do clique.
+ */
 import Logo from "./Logo.astro";
-import { CONTATO, EMPRESA, FAMILIAS, LINHAS, SITE, whatsappUrl, saudacaoPara } from "../data/site";
+import { CONTATO, EMPRESA, FAMILIAS, LINHAS, MAPS_URL, REDES, whatsappUrl, saudacaoPara } from "../data/site";
 const ano = new Date().getFullYear();
-const temCookies = Boolean(import.meta.env.PUBLIC_GTM_ID);
+const ICONES: Record<string, string> = {
+  Facebook: '<path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.9c0-.6.3-.9.5-.9z"/>',
+  Instagram: '<rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.2"/>',
+  YouTube: '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/>',
+  LinkedIn: '<path d="M5 9h3.5v11H5zM6.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10.5 9H14v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V20h-3.5z"/>',
+};
+const colunas = [
+  { titulo: "Linhas", links: [...LINHAS.map((l) => ({ href: `/${l.slug}`, label: l.nome })), { href: "/mangueiras-sanitarias#comparar", label: "Comparar as linhas" }] },
+  { titulo: "Conexões", links: FAMILIAS.map((f) => ({ href: `/conexoes/${f.slug}`, label: f.nome })) },
+  { titulo: "Institucional", links: [
+    { href: "/sobre", label: "Sobre" },
+    { href: "/onde-atendemos", label: "Onde atendemos" },
+    { href: "/aplicacoes", label: "Aplicações" },
+    { href: "/materiais-tecnicos", label: "Materiais técnicos" },
+    { href: "/orcamento", label: "Orçamento" },
+  ] },
+];
 ---
 <footer class="rod">
-  <div class="wrap">
-    <div class="rod-topo">
-      <div class="rod-marca">
-        <a href="/" class="rod-logo" aria-label="mangueirasanitaria.com.br, página inicial"><Logo variante="claro" tamanho="lg" /></a>
-        <p>Mangueiras Sanitárias faz parte do Grupo Pronex.</p>
-        <address>
-          <a href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem="rodape">{CONTATO.telefone}</a><br />
-          <a href={`mailto:${CONTATO.email}`} data-evento="contact_click" data-canal="email" data-origem="rodape">{CONTATO.email}</a><br />
-          <a href={whatsappUrl(saudacaoPara(Astro.url.pathname))} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="rodape">WhatsApp {CONTATO.whatsapp}</a>
-        </address>
+  <div class="rod-in">
+    <div class="rod-lado">
+      <a href="/" class="rod-logo" aria-label="mangueirasanitaria.com.br, página inicial"><Logo /></a>
+      <p class="rod-desc">Mangueiras sanitárias FlexMilk, FlexFood e FlexPharma montadas sob medida, com as conexões ConeX no padrão do seu equipamento.</p>
+      <p class="rod-grupo">Faz parte do Grupo Pronex.</p>
+      <ul class="rod-redes" aria-label="Redes sociais do Grupo Pronex">
+        {REDES.map((r) => (
+          <li><a href={r.url} target="_blank" rel="noopener" aria-label={`${r.nome} do Grupo Pronex`} data-evento="social_click" data-origem={r.nome.toLowerCase()}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONES[r.nome]} /></a></li>
+        ))}
+      </ul>
+      <div class="rod-pol">
+        <a href="/politica-de-privacidade">Política de Privacidade</a>
+        <button type="button" class="link-cookies" data-abrir-cookies>Preferências de cookies</button>
       </div>
-      <nav class="rod-cols" aria-label="Rodapé">
-        <div>
-          <h2>Linhas</h2>
-          <ul>
-            {LINHAS.map((l) => <li><a href={`/${l.slug}`}>{l.nome}</a></li>)}
-            <li><a href="/mangueiras-sanitarias#comparar">Comparar as linhas</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Conexões</h2>
-          <ul>{FAMILIAS.map((f) => <li><a href={`/conexoes/${f.slug}`}>{f.nome}</a></li>)}</ul>
-        </div>
-        <div>
-          <h2>Apoio</h2>
-          <ul>
-            <li><a href="/onde-atendemos">Onde atendemos</a></li>
-            <li><a href="/aplicacoes">Aplicações</a></li>
-            <li><a href="/materiais-tecnicos">Materiais técnicos</a></li>
-            <li><a href="/orcamento">Orçamento</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Institucional</h2>
-          <ul>
-            <li><a href="/sobre">Sobre</a></li>
-            <li><a href="/politica-de-privacidade">Política de privacidade</a></li>
-            {temCookies && <li><button type="button" class="link-cookies" data-abrir-cookies>Preferências de cookies</button></li>}
-          </ul>
-        </div>
-      </nav>
     </div>
-    <div class="rod-legal">
-      <p>{EMPRESA.razaoSocial} · CNPJ {EMPRESA.cnpj}<br />{EMPRESA.endereco} · {EMPRESA.bairro} · {EMPRESA.cidade}, {EMPRESA.uf} · CEP {EMPRESA.cep}</p>
-      <p>© {ano} {SITE.marca}.</p>
+
+    <div class="rod-painel">
+      <nav class="rod-cols" aria-label="Rodapé">
+        {colunas.map((c) => (
+          <div>
+            <h2>{c.titulo}</h2>
+            <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </div>
+        ))}
+      </nav>
+
+      <section class="rod-contato" aria-labelledby="rod-t-contato">
+        <h2 id="rod-t-contato">Contato</h2>
+        <a class="rod-tel" href={CONTATO.telefoneHref} data-evento="contact_click" data-canal="telefone" data-origem="rodape">{CONTATO.telefone}</a>
+        <a class="rod-wa" href={whatsappUrl(saudacaoPara(Astro.url.pathname))} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="rodape">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          WhatsApp {CONTATO.whatsapp}
+        </a>
+        <a href={`mailto:${CONTATO.email}`} data-evento="contact_click" data-canal="email" data-origem="rodape">{CONTATO.email}</a>
+        <address>{EMPRESA.endereco}<br />{EMPRESA.bairro}, {EMPRESA.cidade} – {EMPRESA.uf} · {EMPRESA.cep}</address>
+        <a class="rod-mapa" href={MAPS_URL} target="_blank" rel="noopener" aria-label="Mangueiras Sanitárias: ver o endereço no Google Maps" data-evento="map_click" data-origem="rodape">
+          <svg class="rod-mapa-img" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="300" height="150" fill="#e9eef4" />
+            <path d="M0 118 C60 104 90 126 150 110 S250 92 300 104 V150 H0Z" fill="#dfe7d6" />
+            <path d="M-10 40 C60 55 120 20 190 38 S280 70 320 52" stroke="#fff" stroke-width="7" fill="none" />
+            <path d="M-10 40 C60 55 120 20 190 38 S280 70 320 52" stroke="#f3c969" stroke-width="3" fill="none" />
+            <path d="M70 -10 C80 50 60 100 90 160" stroke="#fff" stroke-width="6" fill="none" />
+            <path d="M210 -10 C200 40 230 90 215 160" stroke="#fff" stroke-width="5" fill="none" />
+            <path d="M0 88 H300" stroke="#fff" stroke-width="4" /><path d="M140 0 V150" stroke="#fff" stroke-width="3" />
+            <path d="M30 0 L120 150 M250 0 L170 150 M0 20 L300 130" stroke="#fff" stroke-width="2" opacity=".8" />
+            <path d="M0 132 C70 124 120 140 190 128 S270 118 300 124" stroke="#9cc3ee" stroke-width="5" fill="none" />
+          </svg>
+          <svg class="rod-pino" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg>
+          <span class="rod-mapa-rot">Mangueiras Sanitárias</span>
+        </a>
+        <a class="rod-maps" href={MAPS_URL} target="_blank" rel="noopener" data-evento="map_click" data-origem="rodape_botao">
+          Abrir no Maps
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </section>
+
+      <div class="rod-legal">
+        <p>© {ano} {EMPRESA.razaoSocial} · CNPJ {EMPRESA.cnpj}.<br />Todos os direitos reservados.</p>
+        <p class="rod-pol-cel"><a href="/politica-de-privacidade">Política de Privacidade</a> · <button type="button" class="link-cookies" data-abrir-cookies>Preferências de cookies</button></p>
+      </div>
     </div>
   </div>
 </footer>
 
 <style>
-  .rod { background: #0a2547; color: #c9d9ee; font-size: 15px; padding: 56px 0 96px; }
-  .rod a, .link-cookies { color: #e6f0fb; text-decoration: none; }
-  .rod a:hover, .link-cookies:hover { color: #fff; text-decoration: underline; }
-  .link-cookies { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
-  .rod-topo { display: grid; gap: 40px; grid-template-columns: minmax(260px, 1fr) 2fr; }
-  .rod-marca { display: flex; flex-direction: column; gap: 14px; }
-  .rod-logo { align-self: flex-start; }
-  .rod-logo:hover { text-decoration: none; }
-  address { font-style: normal; line-height: 1.9; }
-  .rod-cols { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-  .rod-cols h2 { font: 500 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #9cc3ee; margin-bottom: 14px; }
-  .rod-cols ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .rod-legal { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; font-size: 13.5px; color: #9fb4cf; }
-  @media (max-width: 760px) { .rod-topo { grid-template-columns: 1fr; } }
-  @media (min-width: 921px) { .rod { padding-bottom: 56px; } }
+  .rod { container-type: inline-size; background: #fff; color: var(--tinta); font-size: 15px; border-top: 1px solid var(--linha); }
+  .rod a { text-decoration: none; }
+  .rod-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+  .link-cookies { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; color: inherit; }
+
+  .rod-lado { padding: 64px 96px 32px max(20px, calc((100cqi - 1240px) / 2 + 20px)); display: flex; flex-direction: column; gap: 18px; }
+  .rod-logo { align-self: flex-start; color: inherit; }
+  .rod-desc { color: var(--texto-2); max-width: 40ch; line-height: 1.6; }
+  .rod-grupo { margin-top: -6px; font-weight: 600; color: #0b2f5b; }
+  .rod-redes { list-style: none; padding: 0; display: flex; gap: 10px; }
+  .rod-redes a { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--azul-claro); color: var(--azul); transition: background .15s, color .15s; }
+  .rod-redes a:hover { background: var(--azul); color: #fff; }
+  .rod-redes svg { width: 20px; height: 20px; fill: currentColor; }
+  .rod-pol { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--linha); display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+  .rod-pol a, .rod-pol .link-cookies { color: var(--azul); font-weight: 500; }
+  .rod-pol a:hover, .rod-pol .link-cookies:hover { text-decoration: underline; }
+
+  .rod-painel { position: relative; color: #fff; padding: 56px max(20px, calc((100cqi - 1240px) / 2 + 20px)) 28px 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 28px 36px; align-items: start;
+    background: radial-gradient(600px 400px at 85% 10%, rgba(0, 120, 208, .35), transparent 70%), #0b2f5b; }
+  .rod-painel::before { content: ""; position: absolute; top: 0; bottom: 0; left: -89px; width: 90px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' preserveAspectRatio='none'%3E%3Cpath d='M120 0 H62 C30 22 4 38 6 54 C8 72 40 84 24 100 H120Z' fill='%230b2f5b'/%3E%3C/svg%3E") no-repeat; background-size: 100% 100%; }
+  .rod-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .rod-cols ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .rod h2 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 14px; letter-spacing: 0; }
+  .rod-cols a { color: #d6e4f4; }
+  .rod-cols a:hover { color: #fff; text-decoration: underline; }
+
+  .rod-contato { background: rgba(255, 255, 255, .07); border: 1px solid rgba(156, 195, 238, .35); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .rod-contato h2 { margin-bottom: 6px; }
+  .rod-contato a { color: #fff; }
+  .rod-contato a:hover { text-decoration: underline; }
+  .rod-tel { font-size: 26px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+  .rod-contato .rod-wa { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #8fe3b0; }
+  .rod-wa svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+  .rod-contato address { font-style: normal; color: #d6e4f4; font-size: 14px; line-height: 1.5; margin-top: 4px; }
+  .rod-mapa { position: relative; display: block; margin-top: 8px; border-radius: 12px; overflow: hidden; height: 130px; border: 1px solid rgba(255, 255, 255, .25); }
+  .rod-mapa-img { width: 100%; height: 100%; display: block; }
+  .rod-pino { position: absolute; left: 30%; top: 30%; width: 30px; height: 30px; fill: #d92d20; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+  .rod-mapa-rot { position: absolute; left: calc(30% + 30px); top: 38%; font-size: 11.5px; font-weight: 700; color: #0b2f5b; background: rgba(255, 255, 255, .92); padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+  .rod-contato .rod-maps { align-self: flex-start; margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #0b2f5b; font-weight: 600; padding: 11px 18px; border-radius: 10px; min-height: 44px; }
+  .rod-contato .rod-maps:hover { background: var(--azul-claro); text-decoration: none; }
+  .rod-maps svg { width: 16px; height: 16px; }
+
+  .rod-legal { grid-column: 1 / -1; margin-top: 8px; padding-top: 18px; border-top: 1px solid rgba(156, 195, 238, .3); font-size: 13.5px; color: #c3d4e8; }
+  .rod-pol-cel { display: none; margin-top: 8px; }
+  .rod-pol-cel a, .rod-pol-cel .link-cookies { color: #fff; font-weight: 600; }
+
+  @container (max-width: 1200px) {
+    .rod-in { grid-template-columns: 1fr; }
+    .rod-lado { padding: 44px 20px 32px; }
+    .rod-pol { display: none; }
+    .rod-pol-cel { display: block; }
+    .rod-painel { padding: 48px 20px 40px; grid-template-columns: 1fr; border-radius: 32px 32px 0 0; }
+    .rod-painel::before { display: none; }
+    .rod-contato { max-width: 520px; }
+  }
+  @container (max-width: 560px) {
+    .rod-cols { grid-template-columns: 1fr 1fr; }
+    .rod-cols > div:last-child { grid-column: 1 / -1; }
+  }
+  /* Espaço para a barra fixa de contato do celular */
+  @media (max-width: 920px) { .rod-painel { padding-bottom: calc(100px + env(safe-area-inset-bottom)); } }
 </style>
