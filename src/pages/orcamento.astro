@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Migalhas from "../components/Migalhas.astro";
 import Icone from "../components/Icone.astro";
 import { CONTATO, FAMILIAS, LINHAS, TABELA, whatsappUrl } from "../data/site";
+const AMBIENTE: Record<string, string> = { flexmilk: "Laticínio", flexfood: "Alimentos e bebidas", flexpharma: "Farma ou cosmético" };
 const crumbs = [{ label: "Orçamento" }];
 const pontas = [...FAMILIAS.map((f) => ({ v: f.slug, l: f.nome })), { v: "outra", l: "Outra / não sei" }, { v: "sem", l: "Sem conexão (ponta livre)" }];
 ---
@@ -16,7 +17,7 @@ const pontas = [...FAMILIAS.map((f) => ({ v: f.slug, l: f.nome })), { v: "outra"
     <div class="wrap" style="padding-top:28px;padding-bottom:40px">
       <div class="hero-txt" style="max-width:820px;gap:14px">
         <h1>Solicitar orçamento</h1>
-        <p class="lead">Quatro etapas rápidas. No fim, o pedido abre no WhatsApp ou no seu e-mail já escrito, e você envia para a nossa equipe técnica. Se não souber algum dado, deixe em branco ou escolha "não sei".</p>
+        <p class="lead">Quatro etapas rápidas. Só os campos marcados como obrigatórios precisam ser preenchidos: onde a mangueira vai trabalhar, bitola, comprimento, quantidade, as duas pontas, o fluido, o seu nome e a empresa. No fim, o pedido abre no WhatsApp ou no seu e-mail já escrito. Se não souber algum dado, escolha "não sei".</p>
       </div>
     </div>
   </section>
@@ -34,10 +35,10 @@ const pontas = [...FAMILIAS.map((f) => ({ v: f.slug, l: f.nome })), { v: "outra"
         <fieldset data-passo="1">
           <legend>Produto</legend>
           <div class="campo">
-            <span class="rotulo" id="r-linha">Linha de mangueira <em>obrigatório</em></span>
+            <span class="rotulo" id="r-linha">Onde a mangueira vai trabalhar? <em>obrigatório</em></span>
             <div class="opcoes" role="radiogroup" aria-labelledby="r-linha">
-              {LINHAS.map((l) => <label class="opcao"><input type="radio" name="linha" value={l.nome} required /> <span><strong>{l.nome}</strong><small>{l.segmento}</small></span></label>)}
-              <label class="opcao"><input type="radio" name="linha" value="Ainda não sei" /> <span><strong>Ainda não sei</strong><small>A equipe indica</small></span></label>
+              {LINHAS.map((l) => <label class="opcao"><input type="radio" name="linha" value={l.nome} required /> <span><strong>{AMBIENTE[l.slug] ?? l.segmento}</strong><small>Linha {l.nome}</small></span></label>)}
+              <label class="opcao"><input type="radio" name="linha" value="Outro processo" /> <span><strong>Outro processo</strong><small>A gente indica a linha</small></span></label>
             </div>
           </div>
           <div class="linha2">
@@ -132,6 +133,7 @@ const pontas = [...FAMILIAS.map((f) => ({ v: f.slug, l: f.nome })), { v: "outra"
             <label class="campo"><span class="rotulo">Empresa <em>obrigatório</em></span><input type="text" name="empresa" autocomplete="organization" required /></label>
             <label class="campo"><span class="rotulo">CNPJ</span><input type="text" name="cnpj" inputmode="numeric" /></label>
             <label class="campo"><span class="rotulo">Cidade / UF</span><input type="text" name="cidade" autocomplete="address-level2" /></label>
+            <label class="campo"><span class="rotulo">Telefone ou WhatsApp</span><input type="tel" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(DDD) número" /><small>Opcional. Para a gente retornar se precisar confirmar algum dado.</small></label>
           </div>
           <p class="pequeno muted">Este site não guarda os seus dados. O texto do pedido é montado no seu navegador e enviado por você pelo WhatsApp ou pelo seu e-mail. Veja a <a href="/politica-de-privacidade">Política de Privacidade</a>.</p>
         </fieldset>
@@ -150,6 +152,7 @@ const pontas = [...FAMILIAS.map((f) => ({ v: f.slug, l: f.nome })), { v: "outra"
             <a class="btn btn-wa btn-lg" data-enviar="whatsapp" target="_blank" rel="noopener"><Icone nome="wa" /> Enviar pelo WhatsApp</a>
             <a class="btn btn-pri btn-lg" data-enviar="email"><Icone nome="mail" /> Enviar por e-mail</a>
             <button type="button" class="btn btn-sec btn-lg" data-copiar>Copiar o texto</button>
+            <button type="button" class="btn btn-sec btn-lg" data-imprimir>Imprimir ou salvar em PDF</button>
           </div>
           <p class="pequeno muted">WhatsApp {CONTATO.whatsapp} · {CONTATO.email} · {CONTATO.telefone}</p>
           <details><summary>Ver o texto do pedido</summary><pre class="previa"></pre></details>
@@ -159,6 +162,11 @@ const pontas = [...FAMILIAS.map((f) => ({ v: f.slug, l: f.nome })), { v: "outra"
       <aside class="resumo" aria-labelledby="t-resumo">
         <h2 id="t-resumo">Resumo do pedido</h2>
         <dl class="resumo-lista"></dl>
+        <div class="calc" hidden>
+          <h3>Estimativa pela ficha técnica</h3>
+          <dl class="calc-lista"></dl>
+          <p class="pequeno muted">Valores calculados a partir do DataSheet (jan/2025). O peso não inclui as conexões.</p>
+        </div>
         <p class="pequeno muted">Ficou com dúvida? <a href={whatsappUrl("Olá! Estou na página de orçamento do site mangueirasanitaria.com.br e tenho uma dúvida para preencher o pedido.")} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="orcamento">Fale no WhatsApp</a></p>
       </aside>
     </div>
@@ -184,7 +192,7 @@ const pontas = [...FAMILIAS.map((f) => ({ v: f.slug, l: f.nome })), { v: "outra"
   .rotulo { font-weight: 600; font-size: 15px; }
   .rotulo em { font-style: normal; font-weight: 400; font-size: 12.5px; color: var(--texto-2); margin-left: 6px; }
   .campo small { color: var(--texto-2); font-size: 13.5px; }
-  input[type="text"], input[type="number"], select, textarea { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #c9d3dd; border-radius: 8px; background: #fff; color: var(--tinta); width: 100%; min-height: 48px; }
+  input[type="text"], input[type="number"], input[type="tel"], select, textarea { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #c9d3dd; border-radius: 8px; background: #fff; color: var(--tinta); width: 100%; min-height: 48px; }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 3px rgba(0, 99, 196, 0.2); }
   [aria-invalid="true"] { border-color: #b42318 !important; }
   .linha2 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
@@ -208,10 +216,30 @@ const pontas = [...FAMILIAS.map((f) => ({ v: f.slug, l: f.nome })), { v: "outra"
   .resumo-lista { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; font-size: 14.5px; }
   .resumo-lista dt { color: var(--texto-2); }
   .resumo-lista dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+  .calc { border-top: 1px solid var(--linha); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .calc[hidden] { display: none; }
+  .calc h3 { font-size: 15px; }
+  .calc-lista { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14.5px; }
+  .calc-lista dt { color: var(--texto-2); }
+  .calc-lista dd { margin: 0; font-weight: 600; }
+  @media print {
+    :global(body > :not(main)), :global(.migalhas), .hero, .passos, .navegacao, .botoes, .erro, fieldset, .resumo > p { display: none !important; }
+    .orc { display: block; }
+    .orc-form, .resumo { border: 0; padding: 0; position: static; }
+    .envio { background: none; border: 0; padding: 0; }
+    .envio details { display: block; }
+    .envio details > :not(summary) { display: block !important; }
+    .envio summary { display: none; }
+    .previa { border: 1px solid #999; font-size: 12pt; }
+    .envio > p, .resumo h2, .resumo-lista { display: none !important; }
+    .envio h2::after { content: " · mangueirasanitaria.com.br"; font-size: 14pt; font-weight: 400; }
+    .resumo { margin-top: 16px; }
+    :global(body) { background: #fff; }
+  }
 </style>
 
 <script>
-  import { CONTATO, FAMILIAS, LINHAS } from "../data/site";
+  import { CONTATO, FAMILIAS, LINHAS, TABELA } from "../data/site";
 
   const form = document.querySelector<HTMLFormElement>(".orc-form")!;
   const passos = [...form.querySelectorAll<HTMLFieldSetElement>("[data-passo]")];
@@ -267,7 +295,25 @@ const pontas = [...FAMILIAS.map((f) => ({ v: f.slug, l: f.nome })), { v: "outra"
       ["Empresa", val("empresa")],
       ["CNPJ", val("cnpj")],
       ["Cidade/UF", val("cidade")],
+      ["Telefone", val("telefone")],
     ].filter(([, v]) => v) as [string, string][];
+  }
+
+  const num = (n: number, casas = 1) => n.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+
+  /** Peso, volume interno e raio mínimo calculados pela tabela do DataSheet. */
+  function estimativa(): [string, string][] {
+    const t = TABELA.find((x) => x.bitola === val("bitola"));
+    const comp = Number(val("comprimento"));
+    const qtd = Number(val("quantidade")) || 1;
+    if (!t) return [];
+    const r: [string, string][] = [["Raio mínimo de curvatura", `${t.raio} mm`]];
+    if (comp > 0) {
+      const kg = Number(t.peso.replace(",", ".")) * comp * qtd;
+      const litros = Math.PI * (t.di / 2 / 100) ** 2 * (comp * 10) * qtd;
+      r.unshift(["Peso das mangueiras", `${num(kg)} kg`], ["Volume interno total", `${num(litros)} L`]);
+    }
+    return r;
   }
 
   function texto() {
@@ -275,9 +321,20 @@ const pontas = [...FAMILIAS.map((f) => ({ v: f.slug, l: f.nome })), { v: "outra"
     return `Olá! Gostaria de um orçamento de mangueira sanitária montada.\n\n${linhas.join("\n")}\n\nEnviado pelo site mangueirasanitaria.com.br`;
   }
 
+  const calc = document.querySelector<HTMLElement>(".calc")!;
+  const calcLista = calc.querySelector<HTMLElement>(".calc-lista")!;
+
   function atualizarResumo() {
+    const est = estimativa();
+    calc.hidden = !est.length;
+    calcLista.innerHTML = "";
+    for (const [k, v] of est) {
+      const dt = document.createElement("dt"); dt.textContent = k;
+      const dd = document.createElement("dd"); dd.textContent = v;
+      calcLista.append(dt, dd);
+    }
     resumo.innerHTML = "";
-    const d = dados().filter(([k]) => !["Observações", "Limpeza", "CNPJ"].includes(k));
+    const d = dados().filter(([k]) => !["Observações", "Limpeza", "CNPJ", "Telefone"].includes(k));
     if (!d.length) {
       resumo.innerHTML = "<dt>—</dt><dd>Preencha as etapas para ver o resumo.</dd>";
       return;
@@ -384,6 +441,12 @@ const pontas = [...FAMILIAS.map((f) => ({ v: f.slug, l: f.nome })), { v: "outra"
       b.textContent = "Não foi possível copiar";
     }
     setTimeout(() => (b.textContent = "Copiar o texto"), 2500);
+  });
+
+  envio.querySelector<HTMLButtonElement>("[data-imprimir]")!.addEventListener("click", () => {
+    envio.querySelector("details")!.open = true;
+    dl({ event: "quote_print" });
+    window.print();
   });
 
   condicionais();
