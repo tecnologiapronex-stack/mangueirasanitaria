@@ -25,7 +25,7 @@ const chamadas = [
       style="filter:none"
     />
     {chamadas.map((c) => (
-      <span class:list={["cham", `cham-${c.lado}`]} style={`left:${c.x}%`} aria-hidden="true">
+      <span class:list={["cham", `cham-${c.lado}`, c.x < 15 && "cham-ini"]} style={`left:${c.x}%`} aria-hidden="true">
         <span class="cham-t">{c.t}</span>
       </span>
     ))}
@@ -47,6 +47,8 @@ const chamadas = [
   .cham-baixo { bottom: 14px; }
   .cham-baixo::after { order: 0; margin-bottom: -2px; }
   .cham-baixo .cham-t { order: 2; margin-top: 6px; }
+  /* Chamada perto da borda: o texto começa na linha, para não ser cortado no celular */
+  .cham-ini .cham-t { align-self: flex-start; margin-left: -4px; }
   .cham-t { white-space: nowrap; font: 500 13px/1 var(--mono); color: #cfe0f5; }
   .corte figcaption { font: 400 12.5px/1.4 var(--mono); color: #8fb2da; text-align: center; }
   @media (max-width: 600px) {

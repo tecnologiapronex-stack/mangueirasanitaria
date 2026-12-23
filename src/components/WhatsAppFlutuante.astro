@@ -21,15 +21,24 @@ const CONFIG = {
   segundosParaAbrir: 25, // abre após X segundos...
   porcentagemRolagem: 45, // ...ou ao rolar X% da página (o que vier primeiro)
   lado: "direita" as "direita" | "esquerda",
-  /** Páginas em que o pop-up não abre sozinho (o botão continua visível). */
-  semAberturaAutomatica: ["/orcamento", "/politica-de-privacidade"],
+  /**
+   * O pop-up não abre mais sozinho (auditoria MS-05, dez/2026): ele cobria o
+   * conteúdo e somava três chamadas de WhatsApp na mesma tela. Para voltar a
+   * abrir automaticamente, mude para true e meça os cliques no GTM.
+   */
+  abrirSozinho: false,
+  /** Páginas sem o botão flutuante (o orçamento já tem os botões de envio). */
+  semBotao: ["/orcamento"],
 };
 
 const url = whatsappUrl(CONFIG.mensagem);
-const autoAbrir = !CONFIG.semAberturaAutomatica.includes(Astro.url.pathname.replace(/\/$/, ""));
+const caminho = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+const autoAbrir = CONFIG.abrirSozinho;
+const mostrar = !CONFIG.semBotao.includes(caminho);
 ---
 
-<div
+{mostrar && <aside
+  aria-label="WhatsApp"
   class:list={["waw", CONFIG.lado === "esquerda" ? "waw-left" : "waw-right"]}
   data-auto={autoAbrir ? "1" : "0"}
   data-segundos={CONFIG.segundosParaAbrir}
@@ -67,7 +76,7 @@ const autoAbrir = !CONFIG.semAberturaAutomatica.includes(Astro.url.pathname.repl
   >
     <Icone nome="wa" />
   </a>
-</div>
+</aside>}
 
 <style>
   .waw { position: fixed; bottom: 24px; z-index: 50; display: flex; flex-direction: column; gap: 12px; font-family: var(--sans); }
@@ -92,12 +101,9 @@ const autoAbrir = !CONFIG.semAberturaAutomatica.includes(Astro.url.pathname.repl
   .waw-cta { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border-radius: 8px; background: var(--wa); color: #fff; font-weight: 600; text-decoration: none; }
   .waw-cta:hover { background: #178a45; color: #fff; }
   .waw-cta :global(svg) { width: 22px; height: 22px; }
-  /* No celular, fica acima da barra fixa de contato */
+  /* No celular e no tablet, a barra fixa de contato já tem o WhatsApp */
   @media (max-width: 920px) {
-    .waw { bottom: calc(80px + env(safe-area-inset-bottom)); }
-    .waw-right { right: 16px; }
-    .waw-left { left: 16px; }
-    .waw-btn { width: 54px; height: 54px; }
+    .waw { display: none; }
   }
 </style>
 
