@@ -16,24 +16,22 @@ const CONFIG = {
   corLogoFundo: "#FFFFFF",
   horario: "", // ex.: "Seg–Sex 8h–17h". Vazio = não mostra (horário ainda não confirmado)
   textoPopup:
-    "Olá! Precisa de ajuda para escolher a mangueira, a bitola ou a conexão certa? Chama a gente no WhatsApp.",
+    "Olá! Precisa de ajuda para escolher a mangueira, a bitola ou a conexão certa? Fale com a nossa equipe técnica pelo WhatsApp.",
   textoBotao: "Conversar no WhatsApp",
   segundosParaAbrir: 25, // abre após X segundos...
   porcentagemRolagem: 45, // ...ou ao rolar X% da página (o que vier primeiro)
   lado: "direita" as "direita" | "esquerda",
-  /**
-   * O pop-up não abre mais sozinho (auditoria MS-05, dez/2026): ele cobria o
-   * conteúdo e somava três chamadas de WhatsApp na mesma tela. Para voltar a
-   * abrir automaticamente, mude para true e meça os cliques no GTM.
-   */
-  abrirSozinho: false,
+  /** O pop-up abre sozinho (decisão da diretoria, dez/2026). Use false para desligar. */
+  abrirSozinho: true,
+  /** Páginas em que o pop-up não abre sozinho (o botão continua visível). */
+  semAberturaAutomatica: ["/orcamento", "/politica-de-privacidade"],
   /** Páginas sem o botão flutuante. Vazio = aparece em todas (pedido da diretoria, dez/2026). */
   semBotao: [] as string[],
 };
 
 const url = whatsappUrl(CONFIG.mensagem);
 const caminho = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
-const autoAbrir = CONFIG.abrirSozinho;
+const autoAbrir = CONFIG.abrirSozinho && !CONFIG.semAberturaAutomatica.includes(caminho);
 const mostrar = !CONFIG.semBotao.includes(caminho);
 ---
 
