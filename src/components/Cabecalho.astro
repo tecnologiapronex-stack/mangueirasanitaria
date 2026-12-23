@@ -6,6 +6,7 @@ const atual = Astro.url.pathname.replace(/\/$/, "") || "/";
 const ativo = (href: string) => atual === href || (href !== "/" && atual.startsWith(href + "/"));
 ---
 <header class="cab">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <div class="wrap cab-in">
     <a href="/" class="marca" aria-label="mangueirasanitaria.com.br, página inicial">
       <Logo />

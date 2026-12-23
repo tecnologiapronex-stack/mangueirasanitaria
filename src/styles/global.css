@@ -85,8 +85,8 @@ table { border-collapse: collapse; width: 100%; }
 .btn-claro:hover { background: var(--azul-claro); color: var(--azul-faixa); }
 .btn-contorno-claro { color: #fff; border-color: rgba(255,255,255,.7); background: transparent; }
 .btn-contorno-claro:hover { background: rgba(255,255,255,.12); color: #fff; }
-.btn-wa { background: var(--wa); color: #fff; }
-.btn-wa:hover { background: #178a45; color: #fff; }
+.btn-wa { background: #11753d; color: #fff; }
+.btn-wa:hover { background: #0d5e31; color: #fff; }
 .btn svg { width: 18px; height: 18px; flex: none; }
 .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
 
