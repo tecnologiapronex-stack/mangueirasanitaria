@@ -1,0 +1,68 @@
+---
+import Base from "../layouts/Base.astro";
+import Migalhas from "../components/Migalhas.astro";
+import Icone from "../components/Icone.astro";
+import RegiaoMatriz from "../components/RegiaoMatriz.astro";
+import RegiaoFaixa from "../components/RegiaoFaixa.astro";
+import { EMPRESA, CONTATO, whatsappUrl } from "../data/site";
+import { ESTADOS, REGIOES } from "../data/regioes";
+import { faqLd } from "../scripts/ld";
+
+const crumbs = [{ label: "Onde atendemos" }];
+const wa = whatsappUrl("Olá! Vim do site Mangueiras Sanitárias e gostaria de saber como é o atendimento na minha região.");
+const faq = [
+  { p: "A Pronex atende todo o Brasil?", r: "Sim. A mangueira é montada sob medida em São Paulo e enviada por transportadora para todos os estados. A equipe envia a proposta em até 1 hora útil, em dias úteis." },
+  { p: "Onde fica a Pronex?", r: `A matriz fica na ${EMPRESA.endereco}, ${EMPRESA.bairro}, ${EMPRESA.cidade} (${EMPRESA.uf}), CEP ${EMPRESA.cep}.` },
+  { p: "Como peço uma mangueira sanitária?", r: `Chame no WhatsApp ${CONTATO.whatsapp}, ligue para ${CONTATO.telefone} ou use o formulário do site. Informe fluido, bitola, comprimento e conexão.` },
+];
+const porRegiao = REGIOES.map((r) => ({ r, estados: ESTADOS.filter((e) => e.regiao === r).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")) }));
+---
+<Base
+  title="Onde atendemos: mangueira sanitária em todo o Brasil | Mangueiras Sanitárias"
+  description="Atendemos indústrias de todos os estados com mangueira sanitária atóxica sob medida, enviada de São Paulo. Escolha seu estado e peça no WhatsApp."
+  migalhas={crumbs}
+  jsonld={[faqLd(faq)]}
+>
+  <section class="hero">
+    <div class="wrap"><Migalhas itens={crumbs} /></div>
+    <div class="wrap hero-in" style="padding-top:32px">
+      <div class="hero-txt">
+        <span class="sobre">Atendimento nacional</span>
+        <h1>Onde atendemos: mangueira sanitária em todo o Brasil</h1>
+        <p class="lead">A Pronex monta mangueiras sanitárias atóxicas sob medida em São Paulo e envia para indústrias de todos os estados. Escolha o seu estado para ver as linhas indicadas e como pedir.</p>
+        <div class="destaques"><span>27 estados</span><span>Proposta em até 1 hora útil</span><span>Atendimento por WhatsApp</span></div>
+        <div class="botoes">
+          <a class="btn btn-wa btn-lg" href={wa} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="regiao_hub"><Icone nome="wa" /> Falar com um especialista</a>
+        </div>
+      </div>
+      <div class="pilha"><RegiaoMatriz nivel={2} /></div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-est">
+    <div class="wrap pilha">
+      <h2 id="t-est">Escolha o seu estado</h2>
+      <div class="grade" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        {porRegiao.map(({ r, estados }) => (
+          <div class="cartao">
+            <h3>{r}</h3>
+            <ul>
+              {estados.map((e) => (
+                <li><a href={`/onde-atendemos/${e.slug}`}>{e.nome}</a>{e.capital && <> · <a href={`/onde-atendemos/${e.slug}/${e.capital.slug}`}>{e.capital.nome}</a></>}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="secao-sm branco">
+    <div class="wrap pilha">
+      <h2 style="margin-top:16px">Perguntas frequentes</h2>
+      {faq.map((f) => <details><summary>{f.p}</summary><div><p>{f.r}</p></div></details>)}
+    </div>
+  </section>
+
+  <RegiaoFaixa titulo="Não achou a sua região?" texto="Atendemos todo o Brasil por envio. Chame a equipe e informe a cidade." wa={wa} origem="regiao_hub" />
+</Base>

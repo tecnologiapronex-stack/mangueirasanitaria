@@ -1,0 +1,24 @@
+---
+import { CONTATO, whatsappUrl, saudacaoPara } from "../data/site";
+import Icone from "./Icone.astro";
+interface Props { titulo?: string; texto?: string; orcamentoHref?: string; orcamentoLabel?: string; origem?: string; }
+const {
+  titulo = "Não sabe a bitola ou a conexão?",
+  texto = "Mande uma foto da peça com uma régua ao lado. A gente identifica o padrão e responde com a proposta.",
+  orcamentoHref = "/orcamento",
+  orcamentoLabel = "Solicitar orçamento",
+  origem = "faixa",
+} = Astro.props;
+---
+<section class="faixa" aria-labelledby="faixa-titulo">
+  <div class="wrap faixa-in">
+    <div>
+      <h2 id="faixa-titulo">{titulo}</h2>
+      <p>{texto}</p>
+    </div>
+    <div class="botoes">
+      <a class="btn btn-claro btn-lg" href={orcamentoHref}>{orcamentoLabel} <Icone nome="seta" /></a>
+      <a class="btn btn-wa btn-lg" href={whatsappUrl(saudacaoPara(Astro.url.pathname))} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem={origem}><Icone nome="wa" /> WhatsApp</a>
+    </div>
+  </div>
+</section>

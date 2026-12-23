@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import Migalhas from "../components/Migalhas.astro";
+import FaixaContato from "../components/FaixaContato.astro";
+import { CONTATO, whatsappUrl, saudacaoPara } from "../data/site";
+const crumbs = [{ label: "Sobre" }];
+---
+<Base
+  title="Sobre a Mangueiras Sanitárias | Atendimento técnico Pronex"
+  description="Canal especializado em mangueiras sanitárias FlexMilk, FlexFood e FlexPharma e conexões ConeX, com atendimento técnico consultivo."
+  migalhas={crumbs}
+>
+  <section class="hero">
+    <div class="wrap"><Migalhas itens={crumbs} /></div>
+    <div class="wrap" style="padding-top:32px;padding-bottom:64px">
+      <div class="hero-txt" style="max-width:820px">
+        <img src="/img/logo/simbolo-320.webp" srcset="/img/logo/simbolo-320.webp 320w, /img/logo/simbolo-720.webp 720w" sizes="240px" alt="Símbolo mangueirasanitaria.com.br: mangueira azul e abraçadeira sanitária formando o sinal de infinito" width="320" height="180" style="width:240px;height:auto" />
+        <span class="sobre">Sobre</span>
+        <h1>Mangueiras sanitárias com atendimento técnico</h1>
+        <p class="lead">Montamos mangueiras sanitárias FlexMilk, FlexFood e FlexPharma sob medida em São Paulo e enviamos para todo o Brasil. Você informa o processo e a conexão; nós cortamos, montamos as pontas ConeX e conferimos antes do envio. As mangueiras são fabricadas pela Pronex, e a mangueirasanitaria.com.br faz parte do Grupo Pronex.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-como">
+    <div class="wrap duas">
+      <div class="pilha">
+        <h2 id="t-como">Como trabalhamos</h2>
+        <ul class="lista-check">
+          <li><strong>Especificação antes da venda.</strong> A equipe técnica confere o fluido, as condições de uso e as conexões antes de fechar a proposta.</li>
+          <li><strong>Montagem sob medida.</strong> A mangueira sai na bitola, no comprimento e com as pontas pedidas.</li>
+          <li><strong>Documentação oficial.</strong> As fichas técnicas das linhas e das conexões ficam com a equipe técnica, que envia sob pedido.</li>
+        </ul>
+        <h2 style="margin-top:16px">Linhas deste site</h2>
+        <ul class="lista-check">
+          <li><strong>FlexMilk, FlexFood e FlexPharma</strong>: linhas de mangueira sanitária.</li>
+          <li><strong>Conexões ConeX</strong>: kits de conexão.</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <h2 style="font-size:22px">Fale com a gente</h2>
+        <p style="color:var(--texto);font-size:16px">
+          <a href={`mailto:${CONTATO.email}`} data-evento="contact_click" data-canal="email" data-origem="sobre">{CONTATO.email}</a><br />
+          <a href={whatsappUrl(saudacaoPara(Astro.url.pathname))} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem="sobre">WhatsApp {CONTATO.whatsapp}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <FaixaContato titulo="Fale com a gente" texto="Conte o que você precisa e receba uma proposta." origem="sobre" />
+</Base>

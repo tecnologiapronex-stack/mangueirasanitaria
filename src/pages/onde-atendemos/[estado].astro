@@ -1,0 +1,103 @@
+---
+import Base from "../../layouts/Base.astro";
+import Migalhas from "../../components/Migalhas.astro";
+import Icone from "../../components/Icone.astro";
+import RegiaoCorte from "../../components/RegiaoCorte.astro";
+import RegiaoMatriz from "../../components/RegiaoMatriz.astro";
+import RegiaoFaixa from "../../components/RegiaoFaixa.astro";
+import { whatsappUrl } from "../../data/site";
+import { ESTADOS, SETORES, em, de, para, comArtigo, type Estado } from "../../data/regioes";
+import { faqLd } from "../../scripts/ld";
+
+export function getStaticPaths() {
+  return ESTADOS.map((e) => ({ params: { estado: e.slug }, props: { e } }));
+}
+const { e } = Astro.props as { e: Estado };
+const n = e.nome;
+const setores = e.setores.map((s) => SETORES[s]);
+const lista = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} e ${xs[xs.length - 1]}` : xs[0]);
+const crumbs = [{ label: "Onde atendemos", href: "/onde-atendemos" }, { label: n }];
+const wa = whatsappUrl(`Olá! Vim do site Mangueiras Sanitárias e preciso de mangueira sanitária para uma indústria ${em(e)}. Pode me ajudar?`);
+const origem = `regiao_${e.slug}`;
+// A pergunta da FAQ usa o primeiro setor que tem linha indicada.
+const s0 = setores.find((s) => s.linha) ?? SETORES.alimentos;
+const faq = [
+  { p: `Vocês atendem indústrias ${em(e)}?`, r: `Sim. A Pronex atende ${comArtigo(e)} por envio, a partir da matriz em São Paulo. A equipe envia a proposta em até 1 hora útil, em dias úteis, e o prazo de entrega é informado nela.` },
+  { p: `Qual mangueira é indicada para ${s0.titulo.toLowerCase()} ${em(e)}?`, r: `Para ${s0.titulo.toLowerCase()}, a linha indicada é a ${s0.linha}. Informe o fluido, a bitola, o comprimento e a conexão do equipamento, e a equipe técnica confirma a configuração.` },
+  { p: `A Pronex tem loja ou filial ${em(e)}?`, r: `Não. O atendimento é feito por WhatsApp, e-mail e telefone, com a mangueira montada em São Paulo e enviada por transportadora ${para(e)}.` },
+];
+const outros = ESTADOS.filter((o) => o.regiao === e.regiao && o.slug !== e.slug).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")).slice(0, 6);
+const service = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Mangueiras sanitárias atóxicas sob medida",
+  name: `Mangueira sanitária ${em(e)}`,
+  provider: { "@id": "https://mangueirasanitaria.com.br/#organizacao" },
+  areaServed: { "@type": "AdministrativeArea", name: n },
+};
+---
+<Base
+  title={`Mangueira sanitária ${`Mangueira sanitária atóxica ${em(e)}`.length > 42 ? "" : "atóxica "}${em(e)} | Mangueiras Sanitárias`}
+  description={`Mangueira sanitária atóxica sob medida para indústrias ${de(e)}. Atendemos ${comArtigo(e)} por envio, com proposta em até 1 hora útil. Peça pelo WhatsApp.`}
+  migalhas={crumbs}
+  jsonld={[service, faqLd(faq)]}
+>
+  <section class="hero">
+    <div class="wrap"><Migalhas itens={crumbs} /></div>
+    <div class="wrap hero-in" style="padding-top:32px">
+      <div class="hero-txt">
+        <span class="sobre">Onde atendemos · {e.regiao}</span>
+        <h1>Mangueira sanitária atóxica {em(e)}</h1>
+        <p class="lead">{e.contexto} A Pronex monta mangueiras sanitárias atóxicas sob medida e envia para toda a indústria {de(e)}.</p>
+        <div class="destaques"><span>Atendimento em {e.uf}</span><span>Proposta em até 1 hora útil</span><span>3/4" a 3"</span></div>
+        <div class="botoes">
+          <a class="btn btn-wa btn-lg" href={wa} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem={origem}><Icone nome="wa" /> Pedir proposta para {e.uf}</a>
+        </div>
+      </div>
+      <RegiaoCorte />
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-set">
+    <div class="wrap pilha">
+      <h2 id="t-set">Setores que atendemos {em(e)}</h2>
+      <p class="lead">Entre os setores de forte presença {em(e)} estão {lista(setores.map((s) => s.titulo.toLowerCase()))}. Veja o que indicamos para cada um.</p>
+      <div class="grade" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        {setores.map((s) => (
+          <a class="cartao" href={s.href}><h3>{s.titulo}</h3><p>{s.texto}</p>{s.linha ? <p class="pequeno muted" style="margin-top:6px">Linha indicada: {s.linha}</p> : <p class="pequeno muted" style="margin-top:6px">Consulte a equipe</p>}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="secao-sm branco">
+    <div class="wrap duas">
+      <div class="pilha">
+        <h2>Cidades {de(e)} que atendemos</h2>
+        <p>Enviamos para qualquer município {de(e)}. Estas são as principais regiões industriais:</p>
+        <ul>
+          {e.cidades.map((c) => <li>{e.capital && c === e.capital.nome ? <a href={`/onde-atendemos/${e.slug}/${e.capital.slug}`}>{c}</a> : c}</li>)}
+        </ul>
+        <h2 style="margin-top:16px">Como funciona o atendimento {para(e)}</h2>
+        <ol>
+          <li>Você chama no WhatsApp ou pelo formulário e informa o fluido, a bitola, o comprimento e a conexão do equipamento.</li>
+          <li>Conferimos a configuração e enviamos a proposta em até 1 hora útil, em dias úteis.</li>
+          <li>A mangueira é montada sob medida na matriz, em São Paulo, e segue por transportadora {para(e)}. O prazo de entrega é informado na proposta.</li>
+        </ol>
+        <p class="aviso">A Pronex atende {comArtigo(e)} por envio, a partir da matriz em São Paulo. Não temos loja física {em(e)}. A configuração final é confirmada na proposta.</p>
+      </div>
+      <div class="pilha">
+        <RegiaoMatriz />
+        <h2 style="margin-top:16px">Conexões disponíveis</h2>
+        <p>Tri-Clamp, SMS, DIN, RJT, BSP, NPT e Camlock, em aço inox, nas bitolas de 3/4" a 3".</p>
+        <p><a href="/conexoes">Ver todas as conexões</a> · <a href="/mangueiras-sanitarias">Comparar as linhas</a></p>
+        <h2 style="margin-top:16px">Perguntas frequentes</h2>
+        {faq.map((f) => <details><summary>{f.p}</summary><div><p>{f.r}</p></div></details>)}
+        <h2 style="margin-top:16px">Outros estados da região {e.regiao}</h2>
+        <ul>{outros.map((o) => <li><a href={`/onde-atendemos/${o.slug}`}>Mangueira sanitária {em(o)}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <RegiaoFaixa titulo={`Precisa de mangueira sanitária ${em(e)}?`} texto="Informe fluido, bitola e conexão. A equipe responde em até 1 hora útil, em dias úteis." wa={wa} origem={origem} />
+</Base>

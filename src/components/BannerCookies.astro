@@ -1,0 +1,45 @@
+---
+import { GTM_ID } from "../data/site";
+---
+<noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="cookies" role="dialog" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies de medição e de publicidade (Google) para entender o uso do site e medir anúncios. Você pode aceitar ou recusar. Saiba mais na <a href="/politica-de-privacidade">política de privacidade</a>.</p>
+  <div class="ck-bt">
+    <button type="button" data-cookies="aceito">Aceitar</button>
+    <button type="button" data-cookies="recusado">Recusar</button>
+  </div>
+</div>
+<style is:global>
+  .cookies{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;z-index:60;background:#0b2f5b;color:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.5}
+  .cookies[hidden]{display:none}
+  .cookies p{margin:0 0 12px}
+  .cookies a{color:#9cc8ff;text-decoration:underline}
+  .cookies .ck-bt{display:flex;gap:8px;flex-wrap:wrap}
+  .cookies button{font:inherit;font-weight:600;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid #fff;background:transparent;color:#fff}
+  .cookies button[data-cookies=aceito]{background:#fff;color:#0b2f5b}
+  @media(min-width:700px){.cookies{left:24px;right:auto}}
+  /* No celular e no tablet, fica acima da barra fixa de contato */
+  @media(max-width:920px){.cookies{bottom:calc(80px + env(safe-area-inset-bottom))}}
+</style>
+<script>
+  const KEY = "consentimento-cookies";
+  const banner = document.querySelector<HTMLElement>(".cookies");
+  const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+  let escolha: string | null = null;
+  try { escolha = localStorage.getItem(KEY); } catch { /* sem storage */ }
+  if (banner && !escolha) banner.hidden = false;
+  banner?.querySelectorAll<HTMLButtonElement>("[data-cookies]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const v = b.dataset.cookies!;
+      try { localStorage.setItem(KEY, v); } catch { /* ignore */ }
+      const s = v === "aceito" ? "granted" : "denied";
+      gtag?.("consent", "update", { analytics_storage: s, ad_storage: s, ad_user_data: s, ad_personalization: s });
+      banner.hidden = true;
+    }),
+  );
+  document.querySelectorAll("[data-abrir-cookies]").forEach((b) =>
+    b.addEventListener("click", () => {
+      if (banner) banner.hidden = false;
+    }),
+  );
+</script>

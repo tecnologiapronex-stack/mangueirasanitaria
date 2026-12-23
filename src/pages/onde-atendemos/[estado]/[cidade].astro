@@ -1,0 +1,93 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Migalhas from "../../../components/Migalhas.astro";
+import Icone from "../../../components/Icone.astro";
+import RegiaoCorte from "../../../components/RegiaoCorte.astro";
+import RegiaoMatriz from "../../../components/RegiaoMatriz.astro";
+import RegiaoFaixa from "../../../components/RegiaoFaixa.astro";
+import { whatsappUrl } from "../../../data/site";
+import { ESTADOS, SETORES, em, de, para, comArtigo, type Estado } from "../../../data/regioes";
+import { faqLd } from "../../../scripts/ld";
+
+export function getStaticPaths() {
+  return ESTADOS.filter((e) => e.capital).map((e) => ({ params: { estado: e.slug, cidade: e.capital!.slug }, props: { e } }));
+}
+const { e } = Astro.props as { e: Estado };
+const cap = e.capital!;
+const c = cap.nome;
+const setores = e.setores.map((s) => SETORES[s]);
+const proximas = e.cidades.filter((x) => x !== c).slice(0, 4);
+const lista = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} e ${xs[xs.length - 1]}` : xs[0]);
+const crumbs = [{ label: "Onde atendemos", href: "/onde-atendemos" }, { label: e.nome, href: `/onde-atendemos/${e.slug}` }, { label: c }];
+const wa = whatsappUrl(`Olá! Vim do site Mangueiras Sanitárias e preciso de mangueira sanitária para uma indústria ${em(cap)} (${e.uf}). Pode me ajudar?`);
+const origem = `regiao_${e.capital!.slug}`;
+const faq = [
+  { p: `Vocês entregam mangueira sanitária ${em(cap)}?`, r: `Sim. A mangueira é montada sob medida em São Paulo e enviada por transportadora ${para(cap)}. O prazo de entrega aparece na proposta, que sai em até 1 hora útil, em dias úteis.` },
+  { p: `Que informações preciso passar para pedir uma mangueira ${em(cap)}?`, r: "Informe o fluido transferido, a temperatura, a bitola, o comprimento e o tipo de conexão do equipamento (Tri-Clamp, SMS, DIN, RJT, BSP, NPT ou Camlock). Uma foto da ponta ajuda." },
+  { p: `Existe loja da Pronex ${em(cap)}?`, r: "Não. O atendimento é remoto, por WhatsApp, telefone e e-mail, e a matriz fica em São Paulo, na Vila Gomes Cardim." },
+];
+const service = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Mangueiras sanitárias atóxicas sob medida",
+  name: `Mangueira sanitária ${em(cap)}`,
+  provider: { "@id": "https://mangueirasanitaria.com.br/#organizacao" },
+  areaServed: { "@type": "City", name: c },
+};
+---
+<Base
+  title={`Mangueira sanitária ${em(cap)} (${e.uf}) | Mangueiras Sanitárias`}
+  description={`Mangueira sanitária atóxica sob medida para indústrias ${de(cap)} e região. Envio a partir de São Paulo, proposta em até 1 hora útil. Peça pelo WhatsApp.`}
+  migalhas={crumbs}
+  jsonld={[service, faqLd(faq)]}
+>
+  <section class="hero">
+    <div class="wrap"><Migalhas itens={crumbs} /></div>
+    <div class="wrap hero-in" style="padding-top:32px">
+      <div class="hero-txt">
+        <span class="sobre">Onde atendemos · {c}, {e.uf}</span>
+        <h1>Mangueira sanitária atóxica {em(cap)}</h1>
+        <p class="lead">A Pronex atende indústrias {de(cap)} e de cidades próximas como {lista(proximas)} com mangueiras sanitárias atóxicas montadas sob medida, na bitola e na conexão do seu equipamento.</p>
+        <div class="destaques"><span>Envio {para(cap)}</span><span>Proposta em até 1 hora útil</span><span>Inox 316 + 304</span></div>
+        <div class="botoes">
+          <a class="btn btn-wa btn-lg" href={wa} target="_blank" rel="noopener" data-evento="contact_click" data-canal="whatsapp" data-origem={origem}><Icone nome="wa" /> Pedir proposta {para(cap)}</a>
+        </div>
+      </div>
+      <RegiaoCorte />
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-set">
+    <div class="wrap pilha">
+      <h2 id="t-set">Mangueiras para as indústrias {de(cap)}</h2>
+      <p class="lead">{e.contexto}</p>
+      <div class="grade" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        {setores.map((s) => (
+          <a class="cartao" href={s.href}><h3>{s.titulo}</h3><p>{s.texto}</p>{s.linha ? <p class="pequeno muted" style="margin-top:6px">Linha indicada: {s.linha}</p> : <p class="pequeno muted" style="margin-top:6px">Consulte a equipe</p>}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="secao-sm branco">
+    <div class="wrap duas">
+      <div class="pilha">
+        <h2 style="margin-top:16px">Como funciona o atendimento {para(cap)} e região</h2>
+        <ol>
+          <li>Você chama no WhatsApp ou pelo formulário e informa o fluido, a bitola, o comprimento e a conexão do equipamento.</li>
+          <li>Conferimos a configuração e enviamos a proposta em até 1 hora útil, em dias úteis.</li>
+          <li>A mangueira é montada sob medida na matriz, em São Paulo, e segue por transportadora {para(cap)} e região. O prazo de entrega é informado na proposta.</li>
+        </ol>
+        <p class="aviso">A Pronex atende {comArtigo(cap)} por envio, a partir da matriz em São Paulo. Não temos loja física {em(cap)}. A configuração final é confirmada na proposta.</p>
+        <p><a href={`/onde-atendemos/${e.slug}`}>Veja todo o atendimento {em(e)}</a></p>
+      </div>
+      <div class="pilha">
+        <RegiaoMatriz />
+        <h2 style="margin-top:16px">Perguntas frequentes</h2>
+        {faq.map((f) => <details><summary>{f.p}</summary><div><p>{f.r}</p></div></details>)}
+      </div>
+    </div>
+  </section>
+
+  <RegiaoFaixa titulo={`Precisa de mangueira sanitária ${em(cap)}?`} texto="Informe fluido, bitola e conexão. A equipe responde em até 1 hora útil, em dias úteis." wa={wa} origem={origem} />
+</Base>
