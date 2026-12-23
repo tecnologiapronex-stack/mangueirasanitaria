@@ -27,8 +27,8 @@ const CONFIG = {
    * abrir automaticamente, mude para true e meça os cliques no GTM.
    */
   abrirSozinho: false,
-  /** Páginas sem o botão flutuante (o orçamento já tem os botões de envio). */
-  semBotao: ["/orcamento"],
+  /** Páginas sem o botão flutuante. Vazio = aparece em todas (pedido da diretoria, dez/2026). */
+  semBotao: [] as string[],
 };
 
 const url = whatsappUrl(CONFIG.mensagem);
@@ -101,9 +101,12 @@ const mostrar = !CONFIG.semBotao.includes(caminho);
   .waw-cta { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border-radius: 8px; background: var(--wa); color: #fff; font-weight: 600; text-decoration: none; }
   .waw-cta:hover { background: #178a45; color: #fff; }
   .waw-cta :global(svg) { width: 22px; height: 22px; }
-  /* No celular e no tablet, a barra fixa de contato já tem o WhatsApp */
+  /* No celular, fica acima da barra fixa de contato */
   @media (max-width: 920px) {
-    .waw { display: none; }
+    .waw { bottom: calc(80px + env(safe-area-inset-bottom)); }
+    .waw-right { right: 16px; }
+    .waw-left { left: 16px; }
+    .waw-btn { width: 54px; height: 54px; }
   }
 </style>
 
